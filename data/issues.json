@@ -16893,8 +16893,30 @@
         "dd151f4f02996e9aaed9c77ed84fd58fa91fc51a"
       ],
       "imagePrivate": false,
-      "status": "open",
-      "fix": null,
+      "status": "fixed",
+      "fix": {
+        "description": "FIXED by app 67753915 (on app main since 10 Nov; re-checked by QA 20 Nov 2026 on app origin/main d5493f07, targeted test only). Unsaved Customize-diet edits (a copied day or any edit, kept in the localStorage draft) now come back after a reload or an app kill: reopening the same saved plan restores the draft over the saved plan and says so, and Discard returns to the saved plan and drops the draft (src/lib/customize-diet-draft.ts, CustomDietBuilder.tsx, CustomizeDiet.tsx; notice strings in en / hi / hinglish). Proof: test/customize-diet.unsaved-restore.test.tsx passes 4 of 4 on main; with CustomDietBuilder.tsx and CustomizeDiet.tsx put back to their state before 67753915 two of the four fail ('reopening the same saved plan brings the unsaved edit back, and says so' and 'Discard returns to the saved plan and drops the draft'). Not re-run: the production API leg and a browser reload walk (the QA flow needs a signed-in account; this is the unit-level proof).",
+        "imagePath": "images/i-20261023-customize-diet-unsaved-copy-lost-fix-r1.png",
+        "imagePaths": [
+          "images/i-20261023-customize-diet-unsaved-copy-lost-fix-r1.png"
+        ],
+        "imagePrivate": true,
+        "imageCommit": "71a54b99fd72bdc02d7e4ac12473eeafe8b1bfcf",
+        "imageCommits": [
+          "71a54b99fd72bdc02d7e4ac12473eeafe8b1bfcf"
+        ],
+        "fixedAt": "2026-11-20T06:51:51.749Z",
+        "by": "shakeebshaan",
+        "appCommit": "67753915",
+        "tests": {
+          "passed": true
+        },
+        "judge": {
+          "score": 91,
+          "bar": 90,
+          "note": "Re-verified by execution on app origin/main d5493f07: unsaved-restore test 4/4 green, 2/4 red with the pre-fix CustomDietBuilder.tsx + CustomizeDiet.tsx. Unit-level proof; the reload walk was not repeated in a browser."
+        }
+      },
       "history": [
         {
           "at": "2026-10-23T23:27:30.778Z",
@@ -16909,7 +16931,17 @@
           "note": "QA board sweep 25 Oct 2026 22:3x UTC (app main 236b0908, nyu_backend b74c9d4a = prod VM HEAD). VERDICT: STILL BROKEN [code read on current main, not run]. Current main src/pages/onboarding/custom/CustomDietBuilder.tsx:404-420 still seeds from initialDays (the saved plan) before the localStorage draft, so a reload before Save plan drops the edit."
         }
       ],
-      "description": "[P4 / unsaved edits] On /customize/diet, a copy (or any edit) is written to the localStorage draft (nyus_builder_draft shows friday:1 ingredient 0.2 s and 4 s after the copy) but after an app reload the screen loads the saved plan from /onboarding/custom-plan/current-diet and the draft is ignored: Friday goes back to 689 kcal, the copy of Tuesday (565 kcal) is lost. For a tester who copies a few days and is interrupted (Android kills the WebView, a call) the work vanishes without a message. Steps: open /customize/diet on an existing plan, Friday > Copy from another day > Tuesday > Replace, reload before Save plan. Fix idea: restore the draft over the saved plan when it is newer, or warn on leaving with unsaved changes. Method [executed 23 Oct 2026 ~13:50 UTC]: web build of nyus-well-tracker origin/main 07d5d52c (app code of build 311, release commit 4b627c9c, no app change since) against a LOCAL nyu_backend origin/main 6c03a789 (in-memory sqlite), account qa.local@example.test, route /customize/diet, Repeat mode: Vary by day. The production API leg could not be run: the QA account tokens in _qa_creds.json are revoked (GET /auth/me 401, POST /auth/refresh 401 'Token has been revoked'); a fresh mint needs Shaan's yes."
+      "description": "[P4 / unsaved edits] On /customize/diet, a copy (or any edit) is written to the localStorage draft (nyus_builder_draft shows friday:1 ingredient 0.2 s and 4 s after the copy) but after an app reload the screen loads the saved plan from /onboarding/custom-plan/current-diet and the draft is ignored: Friday goes back to 689 kcal, the copy of Tuesday (565 kcal) is lost. For a tester who copies a few days and is interrupted (Android kills the WebView, a call) the work vanishes without a message. Steps: open /customize/diet on an existing plan, Friday > Copy from another day > Tuesday > Replace, reload before Save plan. Fix idea: restore the draft over the saved plan when it is newer, or warn on leaving with unsaved changes. Method [executed 23 Oct 2026 ~13:50 UTC]: web build of nyus-well-tracker origin/main 07d5d52c (app code of build 311, release commit 4b627c9c, no app change since) against a LOCAL nyu_backend origin/main 6c03a789 (in-memory sqlite), account qa.local@example.test, route /customize/diet, Repeat mode: Vary by day. The production API leg could not be run: the QA account tokens in _qa_creds.json are revoked (GET /auth/me 401, POST /auth/refresh 401 'Token has been revoked'); a fresh mint needs Shaan's yes.",
+      "thread": [
+        {
+          "at": "2026-11-20T06:51:51.749Z",
+          "who": "claude",
+          "kind": "resolve",
+          "text": "FIXED by app 67753915 (on app main since 10 Nov; re-checked by QA 20 Nov 2026 on app origin/main d5493f07, targeted test only). Unsaved Customize-diet edits (a copied day or any edit, kept in the localStorage draft) now come back after a reload or an app kill: reopening the same saved plan restores the draft over the saved plan and says so, and Discard returns to the saved plan and drops the draft (src/lib/customize-diet-draft.ts, CustomDietBuilder.tsx, CustomizeDiet.tsx; notice strings in en / hi / hinglish). Proof: test/customize-diet.unsaved-restore.test.tsx passes 4 of 4 on main; with CustomDietBuilder.tsx and CustomizeDiet.tsx put back to their state before 67753915 two of the four fail ('reopening the same saved plan brings the unsaved edit back, and says so' and 'Discard returns to the saved plan and drops the draft'). Not re-run: the production API leg and a browser reload walk (the QA flow needs a signed-in account; this is the unit-level proof).",
+          "by": "shakeebshaan"
+        }
+      ],
+      "needsReview": false
     },
     {
       "id": "i-20261023-diet-reopen-splits-comma-ingredient",
