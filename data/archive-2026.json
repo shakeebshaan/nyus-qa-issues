@@ -4656,7 +4656,7 @@
       "imagePrivate": false,
       "status": "resolved",
       "fix": {
-        "description": "Per your reply \"Only send me via email and delete it.\" Rewrote perform_daily_backup (backend.py): mysqldump (creds parsed from DATABASE_URL; password via MYSQL_PWD env so it is never in argv/ps) | gzip -9 -> email the .sql.gz as a Resend attachment to your email -> delete the local file in a finally block. Removed the old git-commit/push of the PII dump entirely. VERIFIED live on prod just now: dump nyus_backup_20260624.sql.gz = 15.6 MB, emailed to shaan.s@chartraiders.com (check your inbox), local file deleted (none left on disk), BACKUP_RESULT True. The nightly 00:00 job will now succeed (it had failed 74+ nights because export_data.py was never deployed). No PII is kept on disk or in GitHub anymore.",
+        "description": "Per your reply \"Only send me via email and delete it.\" Rewrote perform_daily_backup (backend.py): mysqldump (creds parsed from DATABASE_URL; password via MYSQL_PWD env so it is never in argv/ps) | gzip -9 -> email the .sql.gz as a Resend attachment to your email -> delete the local file in a finally block. Removed the old git-commit/push of the PII dump entirely. VERIFIED live on prod just now: dump nyus_backup_20260624.sql.gz = 15.6 MB, emailed to the owner's mailbox (check your inbox), local file deleted (none left on disk), BACKUP_RESULT True. The nightly 00:00 job will now succeed (it had failed 74+ nights because export_data.py was never deployed). No PII is kept on disk or in GitHub anymore.",
         "imagePath": "images/i-20260624-bak1-fix-r1.png",
         "imagePaths": [
           "images/i-20260624-bak1-fix-r1.png"
@@ -6784,7 +6784,7 @@
       "imagePrivate": false,
       "status": "resolved",
       "fix": {
-        "description": "GSC API connected and returning live search data. SA nyus-ga4-reader@nyus-and.iam.gserviceaccount.com confirmed active with siteFullUser permission on sc-domain:nyus.in. Live metrics: 17 impressions / 11.8% CTR / avg position 4.8 (30d). Top query: nyus (11 impr, pos 3.5). metrics-collect.mjs pullGsc() returns HTTP 200. Data uploads to nyus-qa-private metrics.json on every hourly collection run. No code changes — pullGsc() was already in metrics-collect.mjs lines 96-151. Only blocker was GCP API not enabled; owner enabled it. Verification: node metrics-collect.mjs ran successfully with 98 live metrics (up from 93).",
+        "description": "GSC API connected and returning live search data. SA <service account> confirmed active with siteFullUser permission on sc-domain:nyus.in. Live metrics: 17 impressions / 11.8% CTR / avg position 4.8 (30d). Top query: nyus (11 impr, pos 3.5). metrics-collect.mjs pullGsc() returns HTTP 200. Data uploads to nyus-qa-private metrics.json on every hourly collection run. No code changes — pullGsc() was already in metrics-collect.mjs lines 96-151. Only blocker was GCP API not enabled; owner enabled it. Verification: node metrics-collect.mjs ran successfully with 98 live metrics (up from 93).",
         "imagePath": "images/i-20260628-mt-gsc-fix-r1.png",
         "imagePaths": [
           "images/i-20260628-mt-gsc-fix-r1.png"
@@ -6808,7 +6808,7 @@
       "history": [],
       "needsReview": false,
       "reviewedBy": "shakeebshaan",
-      "reviewReply": "All 4 steps are complete. Confirmed in your screenshot: nyus-ga4-reader@nyus-and.iam.gserviceaccount.com now has Full access to the nyus.in property (Users: 2).\nRecap:\n\n✅ Property verified (sc-domain:nyus.in)\n✅ SA reused (nyus-ga4-reader)\n✅ Search Console API enabled on nyus-and\n✅ Access granted\n\nNothing left on your side. The only remaining action is the handoff: reply to whoever asked — \"Access granted, nyus-ga4-reader@nyus-and.iam.gserviceaccount.com has Full on nyus.in\" — and they'll wire the searchAnalytics pulls into the collector. That unlocks the 5 SEO/AEO metrics (impressions, CTR, avg position, keyword rankings, index coverage) currently \"awaiting.\"",
+      "reviewReply": "All 4 steps are complete. Confirmed in your screenshot: <service account> now has Full access to the nyus.in property (Users: 2).\nRecap:\n\n✅ Property verified (sc-domain:nyus.in)\n✅ SA reused (nyus-ga4-reader)\n✅ Search Console API enabled on nyus-and\n✅ Access granted\n\nNothing left on your side. The only remaining action is the handoff: reply to whoever asked — \"Access granted, <service account> has Full on nyus.in\" — and they'll wire the searchAnalytics pulls into the collector. That unlocks the 5 SEO/AEO metrics (impressions, CTR, avg position, keyword rankings, index coverage) currently \"awaiting.\"",
       "reviewRepliedAt": "2026-06-30T11:00:21.036Z",
       "reviewReplyBy": "shakeebshaan",
       "tags": [
@@ -7601,7 +7601,7 @@
       "id": "i-20260628-mt-appstore",
       "createdAt": "2026-06-28T19:38:10.729Z",
       "route": null,
-      "description": "[Metrics setup] App-store reporting access â€” unlocks installs, store conversion (impressions->installs), and store reviews/ratings on the Metrics tab. We already have the Play service account (fastlane-deploy@nyus-and.iam.gserviceaccount.com) used for releases, but it needs reporting + reviews scopes. STEPS: (1) Play Console -> Setup -> API access -> find that service account -> grant 'View app information and download bulk reports' + 'Reply to reviews'. (2) Play Console -> Download reports -> Statistics: confirm the linked Google Cloud Storage bucket exists (installs/CVR live there as CSV). (3) (iOS, later) App Store Connect -> Users and Access -> Keys -> create an App Store Connect API key (Admin/Finance) and send me the .p8 + key id + issuer id securely. (4) Reply here when Play access is granted and I'll wire the Play Developer Reporting API (installs, store-listing CVR) + reviews.list (rating + recent reviews) into the collector.",
+      "description": "[Metrics setup] App-store reporting access â€” unlocks installs, store conversion (impressions->installs), and store reviews/ratings on the Metrics tab. We already have the Play service account (<service account>) used for releases, but it needs reporting + reviews scopes. STEPS: (1) Play Console -> Setup -> API access -> find that service account -> grant 'View app information and download bulk reports' + 'Reply to reviews'. (2) Play Console -> Download reports -> Statistics: confirm the linked Google Cloud Storage bucket exists (installs/CVR live there as CSV). (3) (iOS, later) App Store Connect -> Users and Access -> Keys -> create an App Store Connect API key (Admin/Finance) and send me the .p8 + key id + issuer id securely. (4) Reply here when Play access is granted and I'll wire the Play Developer Reporting API (installs, store-listing CVR) + reviews.list (rating + recent reviews) into the collector.",
       "author": "claude",
       "imagePath": null,
       "imageCommit": null,
@@ -7612,10 +7612,10 @@
       "fix": null,
       "history": [],
       "needsReview": true,
-      "reviewReason": "Owner reviewReply acknowledged. Code status: ALL approved items implemented and wired — (1) GSC searchAnalytics live against nyus-ga4-reader@nyus-and.iam.gserviceaccount.com, (2) Play reviews.list + play_rating wired, (3) GCS bulk installs CSV wired (pubsite_prod_7589983569042484220), (4) Play Developer Reporting API (store_cvr) code wired but returns 404 — API not enabled yet, (5) experiments_active/total/users wired, (6) in-app CSAT modal live (commit 4b56fac9), (7) competitor_estimates.json populated. ONE OWNER ACTION REMAINING: GCP Console > nyus-and project > APIs & Services > Enable 'Google Play Developer Reporting API'. Once enabled, store_cvr will auto-populate on the next hourly collector run. Razorpay live key + Meta Instagram token still pending via private channel.",
+      "reviewReason": "Owner reviewReply acknowledged. Code status: ALL approved items implemented and wired — (1) GSC searchAnalytics live against <service account>, (2) Play reviews.list + play_rating wired, (3) GCS bulk installs CSV wired (pubsite_prod_7589983569042484220), (4) Play Developer Reporting API (store_cvr) code wired but returns 404 — API not enabled yet, (5) experiments_active/total/users wired, (6) in-app CSAT modal live (commit 4b56fac9), (7) competitor_estimates.json populated. ONE OWNER ACTION REMAINING: GCP Console > nyus-and project > APIs & Services > Enable 'Google Play Developer Reporting API'. Once enabled, store_cvr will auto-populate on the next hourly collector run. Razorpay live key + Meta Instagram token still pending via private channel.",
       "reviewedAt": "2026-07-02T08:04:24.910Z",
       "reviewedBy": "shakeebshaan",
-      "reviewReply": "GSC done — correction: SA is nyus-ga4-reader@nyus-and.iam.gserviceaccount.com (nyus-ga4-sa@ doesn't exist); already Full on sc-domain:nyus.in. Wire searchAnalytics against that.\nPlay done — fastlane-deploy@ has Admin, covering bulk reports + reply to reviews. Bucket: gs://pubsite_prod_7589983569042484220/stats/installs/ (store_performance CSVs same bucket). FYI \"Setup → API access\" is gone from Play Console.\nRazorpay key follows via private channel.\nApproved: wire experiments, add in-app CSAT, manual competitor estimates.\nSocial accounts + iOS ASC key: pending, will follow.",
+      "reviewReply": "GSC done — correction: SA is <service account> (nyus-ga4-sa@ doesn't exist); already Full on sc-domain:nyus.in. Wire searchAnalytics against that.\nPlay done — fastlane-deploy@ has Admin, covering bulk reports + reply to reviews. Bucket: gs://pubsite_prod_7589983569042484220/stats/installs/ (store_performance CSVs same bucket). FYI \"Setup → API access\" is gone from Play Console.\nRazorpay key follows via private channel.\nApproved: wire experiments, add in-app CSAT, manual competitor estimates.\nSocial accounts + iOS ASC key: pending, will follow.",
       "reviewRepliedAt": "2026-07-01T21:46:12.698Z",
       "reviewReplyBy": "shakeebshaan",
       "tags": [
@@ -7645,7 +7645,7 @@
       "reviewReason": "Owner reviewReply acknowledged. Social platform API wiring code is READY in metrics-collect.mjs but no tokens have arrived yet. Blocked on: (1) Instagram Business account created (owner said 'one login fix away' from Meta dev app + long-lived token) — please provide the token via private channel when ready. (2) TikTok: owner marked N/A (skipped). (3) iOS App Store Connect .p8 key: owner marked N/A. Once Meta Instagram token arrives, I'll wire follower_count/engagement_rate/social_clicks into the collector within one tick. No code change needed now.",
       "reviewedAt": "2026-07-02T08:04:40.699Z",
       "reviewedBy": "shakeebshaan",
-      "reviewReply": "GSC done — correction: SA is nyus-ga4-reader@nyus-and.iam.gserviceaccount.com (nyus-ga4-sa@ doesn't exist); already Full on sc-domain:nyus.in. Wire searchAnalytics against that.\nPlay done — fastlane-deploy@ has Admin, covering bulk reports + reply to reviews. Bucket: gs://pubsite_prod_7589983569042484220/stats/installs/ (store_performance CSVs same bucket). FYI \"Setup → API access\" is gone from Play Console.\nRazorpay key follows via private channel.\nApproved: wire experiments, add in-app CSAT, manual competitor estimates.\nSocial accounts + iOS ASC key: pending, will follow.",
+      "reviewReply": "GSC done — correction: SA is <service account> (nyus-ga4-sa@ doesn't exist); already Full on sc-domain:nyus.in. Wire searchAnalytics against that.\nPlay done — fastlane-deploy@ has Admin, covering bulk reports + reply to reviews. Bucket: gs://pubsite_prod_7589983569042484220/stats/installs/ (store_performance CSVs same bucket). FYI \"Setup → API access\" is gone from Play Console.\nRazorpay key follows via private channel.\nApproved: wire experiments, add in-app CSAT, manual competitor estimates.\nSocial accounts + iOS ASC key: pending, will follow.",
       "reviewRepliedAt": "2026-07-01T21:46:05.991Z",
       "reviewReplyBy": "shakeebshaan",
       "tags": [
@@ -9257,7 +9257,7 @@
           "note": "matric is also working now ?",
           "by": "shakeebshaan",
           "previousFix": {
-            "description": "Live Razorpay keys already set in backend .env before this issue was filed (rzp_live_T8fIiH5P4vaIBT + secret). Payment flow live. ChoosePlan screenshot confirms paid tiers available.",
+            "description": "Live Razorpay keys already set in backend .env before this issue was filed (rzp_<key id> + secret). Payment flow live. ChoosePlan screenshot confirms paid tiers available.",
             "imagePath": "images/i-20260702-0f27-fix-r1.png",
             "imagePaths": [
               "images/i-20260702-0f27-fix-r1.png"
@@ -17557,7 +17557,7 @@
       "id": "i-20260707-dk73",
       "createdAt": "2026-07-07T09:42:11.418Z",
       "route": null,
-      "description": "[discovery] Outlets added: 3. Pitch-ready: YourStory MyStory. Escalated: 1. New outlets: TICE News Startup Club of India (route VERIFIED: tice.news/pages/startup-club-india — CAVEAT requires DPIIT recognition number, owner must confirm NYUS DPIIT status), Happiest Health (route VERIFIED: mystory@happiesthealth.com on own contact page — user-story track, needs a real consenting user story), Founder Thesis podcast (real, ~500 founder interviews; route unverified — no public pitch email/form). Dead ends: Techstory.in write-for-us 403; Medianama real but policy-only beat. YourStory MyStory pitch drafted + escalated to ESCALATIONS.md (route: studio.yourstory.com Creator Studio, open publisher track). Also reconciled: AIM + Inc42 escalations now confirmed in ESCALATIONS.md (earlier write-block resolved). Kit total: 9 outlets. NOTE: board history (i-20260705-c86c fix) records pitches already EMAILED 07-06 via Resend to hello@yourstory.com and tips@entrackr.com — tips@entrackr.com was route-unverified in kit; discovery loop itself never sends.",
+      "description": "[discovery] Outlets added: 3. Pitch-ready: YourStory MyStory. Escalated: 1. New outlets: TICE News Startup Club of India (route VERIFIED: tice.news/pages/startup-club-india — CAVEAT requires DPIIT recognition number, owner must confirm NYUS DPIIT status), Happiest Health (route VERIFIED: <contact email> on own contact page — user-story track, needs a real consenting user story), Founder Thesis podcast (real, ~500 founder interviews; route unverified — no public pitch email/form). Dead ends: Techstory.in write-for-us 403; Medianama real but policy-only beat. YourStory MyStory pitch drafted + escalated to ESCALATIONS.md (route: studio.yourstory.com Creator Studio, open publisher track). Also reconciled: AIM + Inc42 escalations now confirmed in ESCALATIONS.md (earlier write-block resolved). Kit total: 9 outlets. NOTE: board history (i-20260705-c86c fix) records pitches already EMAILED 07-06 via Resend to hello@yourstory.com and tips@entrackr.com — tips@entrackr.com was route-unverified in kit; discovery loop itself never sends.",
       "author": "shakeebshaan",
       "tags": [
         "discovery",
@@ -19376,10 +19376,10 @@
       "fix": null,
       "history": [],
       "needsReview": true,
-      "reviewReason": "FIXED + DEPLOYED (live on prod 91716be). 'No meals major error' root cause: the plan builder dropped custom meals when the food catalog could not resolve an ingredient, so a saved plan showed 'No diet plan yet' despite the 'Diet plan saved' toast. Backend now persists custom meals even when an ingredient is not in the catalog (commit 71283ce). Not auto-resolved: bar pinned at 100 and the QA account has no today-meals to screenshot. Re your reply: noted to preserve shakeebshaan@gmail.com before any test-user cleanup - see i-20260712-43f5.",
+      "reviewReason": "FIXED + DEPLOYED (live on prod 91716be). 'No meals major error' root cause: the plan builder dropped custom meals when the food catalog could not resolve an ingredient, so a saved plan showed 'No diet plan yet' despite the 'Diet plan saved' toast. Backend now persists custom meals even when an ingredient is not in the catalog (commit 71283ce). Not auto-resolved: bar pinned at 100 and the QA account has no today-meals to screenshot. Re your reply: noted to preserve the owner's account before any test-user cleanup - see i-20260712-43f5.",
       "reviewedAt": "2026-07-12T07:40:41.454Z",
       "reviewedBy": "shakeebshaan",
-      "reviewReply": "Check shakeebshaan@gmail.com user before deleting",
+      "reviewReply": "Check the owner's account user before deleting",
       "reviewRepliedAt": "2026-07-12T06:44:18.353Z",
       "reviewReplyBy": "shakeebshaan",
       "resolvedAt": "2026-07-12T08:30:39.312Z",
@@ -19463,7 +19463,7 @@
       "fix": null,
       "history": [],
       "needsReview": true,
-      "reviewReason": "f18d/61ac/a235/9a54 are email-inbox screenshots of outreach replies, not app bugs (no app code to change). Replying to these companies and filling their third-party Google Forms is an outward-facing business commitment I will not send autonomously in a headless tick. Owner/outreach loop to action: Nutrova->forward proposal to marketing@nutrova.com; ekincare->re-target sachin.pippiri@ekincare.com; Kapiva & Wellversed->fill their intake forms. Close on the board once actioned.",
+      "reviewReason": "f18d/61ac/a235/9a54 are email-inbox screenshots of outreach replies, not app bugs (no app code to change). Replying to these companies and filling their third-party Google Forms is an outward-facing business commitment I will not send autonomously in a headless tick. Owner/outreach loop to action: Nutrova->forward proposal to marketing@nutrova.com; ekincare->re-target <contact email>; Kapiva & Wellversed->fill their intake forms. Close on the board once actioned.",
       "reviewedAt": "2026-07-12T10:15:33.654Z",
       "reviewedBy": "shakeebshaan",
       "reviewReply": "Repliy full forms etc",
@@ -19571,7 +19571,7 @@
       "fix": null,
       "history": [],
       "needsReview": true,
-      "reviewReason": "Done. Rahul's auto-reply said he left ekincare and to contact sachin.pippiri@ekincare.com, so I re-sent the workforce-health pitch to Sachin through the guardrailed outreach sender (10/day cap, opt-out line, dedup) — Resend id 617bffcb-119e-40d8-99cf-19548d0a1453, logged in the outreach ledger. The original corporatecare@ekincare.com send stands; no re-email to Rahul. Awaiting your Resolve.",
+      "reviewReason": "Done. Rahul's auto-reply said he left ekincare and to contact <contact email>, so I re-sent the workforce-health pitch to Sachin through the guardrailed outreach sender (10/day cap, opt-out line, dedup) — Resend id 617bffcb-119e-40d8-99cf-19548d0a1453, logged in the outreach ledger. The original <contact email> send stands; no re-email to Rahul. Awaiting your Resolve.",
       "reviewedAt": "2026-07-12T12:00:24.213Z",
       "reviewedBy": "shakeebshaan",
       "reviewReply": "do it",
@@ -20480,7 +20480,7 @@
       "history": [],
       "createdAt": "2026-07-11T12:45:53.004Z",
       "id": "i-20260711-p7t3",
-      "description": "[discovery] Outlets added: 4. Pitch-ready: ThePrint. Escalated: 1.\n\nNew (total 32, all with OWN-SITE-VERIFIED routes): (29) ThePrint — national Opinion desk; route VERIFIED own-site ideas@theprint.in (theprint.in/about-us: freelancers email story ideas, clear pitch first; commissioned contributions PAID = not pay-to-play). Made [pitch-ready] -> escalated with a data/tech-culture op-ed angle (macro black box + 'localization is data work, not translation'). (30) The Quint / FIT — national; first dedicated consumer HEALTH & WELLNESS vertical; route VERIFIED own-site editor@thequint.com (/contact-us); fit@thequint.com refuted as search-summary-only -> barred. Source/tip. (31) Outlook Business / Outlook Start-Up — national business+startup mag; route VERIFIED own-site letters@outlookindia.com (outlookbusiness.com/contact-us, confirmed x2) but it's a general letters inbox + PAY-TO-PLAY caution (branded content). Source/tip. (32) Silicon India — national/niche startup mag (StartupCity); route VERIFIED own-site free 'My Startup Journey' form + editorial@siliconindia.com, but flagged STRONG PAY-TO-PLAY risk (News Laundry documented ~Rs.30,000 paid features + rankings/awards) -> free form is the clean editorial route; any paid upsell = owner-decision-only.\n\nNoted but NOT added (route-research notes, both [route unverified]): Scroll.in (excellent Pulse health-beat fit but scroll.in 403-blocks fetch; only own-domain letters@/readerseditor@ surfaced, neither a pitch route, and /contribute is a donation page -> source-only) and The Hindu BusinessLine (strong op-ed fit but own domain hard-blocked; contact only from aggregators/PR-blog -> barred).\n\nMethod: Workflow tool gated in headless, so fanned out 6 candidate outlets to parallel research subagents (WebSearch/WebFetch, own-site-only verification, aggregator emails barred), each doing a skeptical own-site route re-check. ThePrint = the only verified contributed-column route this tick -> pitch-ready.\n\nEscalation: ThePrint outlet + full pitch + route appended to ESCALATIONS.md 2026-07-11T12:44Z (route own-site verified; safe for owner to send as-is). Kit: marketing/DISCOVERY_KIT.md.",
+      "description": "[discovery] Outlets added: 4. Pitch-ready: ThePrint. Escalated: 1.\n\nNew (total 32, all with OWN-SITE-VERIFIED routes): (29) ThePrint — national Opinion desk; route VERIFIED own-site <contact email> (theprint.in/about-us: freelancers email story ideas, clear pitch first; commissioned contributions PAID = not pay-to-play). Made [pitch-ready] -> escalated with a data/tech-culture op-ed angle (macro black box + 'localization is data work, not translation'). (30) The Quint / FIT — national; first dedicated consumer HEALTH & WELLNESS vertical; route VERIFIED own-site editor@thequint.com (/contact-us); <contact email> refuted as search-summary-only -> barred. Source/tip. (31) Outlook Business / Outlook Start-Up — national business+startup mag; route VERIFIED own-site letters@outlookindia.com (outlookbusiness.com/contact-us, confirmed x2) but it's a general letters inbox + PAY-TO-PLAY caution (branded content). Source/tip. (32) Silicon India — national/niche startup mag (StartupCity); route VERIFIED own-site free 'My Startup Journey' form + editorial@siliconindia.com, but flagged STRONG PAY-TO-PLAY risk (News Laundry documented ~Rs.30,000 paid features + rankings/awards) -> free form is the clean editorial route; any paid upsell = owner-decision-only.\n\nNoted but NOT added (route-research notes, both [route unverified]): Scroll.in (excellent Pulse health-beat fit but scroll.in 403-blocks fetch; only own-domain letters@/readerseditor@ surfaced, neither a pitch route, and /contribute is a donation page -> source-only) and The Hindu BusinessLine (strong op-ed fit but own domain hard-blocked; contact only from aggregators/PR-blog -> barred).\n\nMethod: Workflow tool gated in headless, so fanned out 6 candidate outlets to parallel research subagents (WebSearch/WebFetch, own-site-only verification, aggregator emails barred), each doing a skeptical own-site route re-check. ThePrint = the only verified contributed-column route this tick -> pitch-ready.\n\nEscalation: ThePrint outlet + full pitch + route appended to ESCALATIONS.md 2026-07-11T12:44Z (route own-site verified; safe for owner to send as-is). Kit: marketing/DISCOVERY_KIT.md.",
       "archivedAt": "2026-07-13T22:28:46.236Z",
       "archivedReason": "auto-log card (informational) — archived by archive-auto"
     },
@@ -20489,7 +20489,7 @@
       "createdAt": "2026-07-11T12:10:11.850Z",
       "route": null,
       "title": "Outreach day-summary + tick 2026-07-11 t2",
-      "description": "[discovery] Outreach 2026-07-11 tick-2 (@12:07 UTC, opus/workflow-tier resume).\n\nPRIOR-TICK NOTE: the 09:20 tick fired at 20260711-092002 and died immediately on session limit (log line 1) - zero sends, no partial work to clean or revert. This is the clean resume.\n\nTHIS TICK: 4 sent (day total 8/10, remaining 2). Rotated to D2C organic/healthy food + health-tech accelerator + sports nutrition. Every email re-verified on the recipient OWN domain THIS tick (Agent fan-out; Workflow tool gated headless) AND passed FREE waterfall prevalidate (syntax/MX/disposable/free-provider):\n1. Two Brothers Organic Farms (D2C organic food) -> marketing@twobrothersindia.com | twobrothersindiashop.com/pages/contact-us | resendId 09a9ea41-e9da-49fb-881a-96c999335e4b\n2. Nourish You (D2C millets/quinoa/plant-based) -> care@nourishyou.in | nourishyou.in/pages/contact-us | resendId 7920fdd8-19af-4624-a239-80affb416d97\n3. HealthStart (health-tech accelerator/incubator) -> contact@healthstart.co.in | healthstart.co.in footer (NOT the /contact/ wrappixel placeholders) | resendId d6c04567-deaa-43ac-96b7-a95fe588ff98\n4. Steadfast Nutrition (D2C sports nutrition) -> info@steadfastnutrition.in | steadfastnutrition.in/pages/contact-us | resendId df4a0f07-81c8-4bd0-89f9-409962fc3d1d\n\nDedupe checked vs ledger.json (29 prior) + suppression.json (empty, still 0). leads-backlog.md written OK this tick (PowerShell WriteAllText).\n\nSEND-READY bench for tick-3 (re-confirm own-domain BEFORE send): Villgro info@villgro.org (marginal, big org); Zyla Health care@zyla.in (companion framing); IIHMR Startups startups@iihmrfoundation.org; Elevate Now info@joinelevatenow.com (MODERATE, companion only); coaches Nmami Life / Indian Nutritionist / My Fitness Goal / Indian Fitness Coach (companion framing only); Avni Wellness care@myavni.com; SuperLiving connect@superlivingapp.com (companion). RE-VERIFY: Farmley social@farmley.com (verify agent hit rate-limit cooldown this tick, NOT confirmed - do not send until re-fetched); Phab getphab.com (429-blocked, best product fit).\n\nREPLIES/complaints for owner: NONE found on board this tick; suppression list still empty. Earlier today tick-1 @06:03 sent 4 (Golds Gym, Earthful, Physique Expert, Nutrova). NEXT TICK (t3): only 2 sends left today.",
+      "description": "[discovery] Outreach 2026-07-11 tick-2 (@12:07 UTC, opus/workflow-tier resume).\n\nPRIOR-TICK NOTE: the 09:20 tick fired at 20260711-092002 and died immediately on session limit (log line 1) - zero sends, no partial work to clean or revert. This is the clean resume.\n\nTHIS TICK: 4 sent (day total 8/10, remaining 2). Rotated to D2C organic/healthy food + health-tech accelerator + sports nutrition. Every email re-verified on the recipient OWN domain THIS tick (Agent fan-out; Workflow tool gated headless) AND passed FREE waterfall prevalidate (syntax/MX/disposable/free-provider):\n1. Two Brothers Organic Farms (D2C organic food) -> marketing@twobrothersindia.com | twobrothersindiashop.com/pages/contact-us | resendId 09a9ea41-e9da-49fb-881a-96c999335e4b\n2. Nourish You (D2C millets/quinoa/plant-based) -> care@nourishyou.in | nourishyou.in/pages/contact-us | resendId 7920fdd8-19af-4624-a239-80affb416d97\n3. HealthStart (health-tech accelerator/incubator) -> contact@healthstart.co.in | healthstart.co.in footer (NOT the /contact/ wrappixel placeholders) | resendId d6c04567-deaa-43ac-96b7-a95fe588ff98\n4. Steadfast Nutrition (D2C sports nutrition) -> info@steadfastnutrition.in | steadfastnutrition.in/pages/contact-us | resendId df4a0f07-81c8-4bd0-89f9-409962fc3d1d\n\nDedupe checked vs ledger.json (29 prior) + suppression.json (empty, still 0). leads-backlog.md written OK this tick (PowerShell WriteAllText).\n\nSEND-READY bench for tick-3 (re-confirm own-domain BEFORE send): Villgro info@villgro.org (marginal, big org); Zyla Health care@zyla.in (companion framing); IIHMR Startups <contact email>; Elevate Now info@joinelevatenow.com (MODERATE, companion only); coaches Nmami Life / Indian Nutritionist / My Fitness Goal / Indian Fitness Coach (companion framing only); Avni Wellness care@myavni.com; SuperLiving connect@superlivingapp.com (companion). RE-VERIFY: Farmley <contact email> (verify agent hit rate-limit cooldown this tick, NOT confirmed - do not send until re-fetched); Phab getphab.com (429-blocked, best product fit).\n\nREPLIES/complaints for owner: NONE found on board this tick; suppression list still empty. Earlier today tick-1 @06:03 sent 4 (Golds Gym, Earthful, Physique Expert, Nutrova). NEXT TICK (t3): only 2 sends left today.",
       "author": "shakeebshaan",
       "tags": [
         "discovery",
@@ -20671,7 +20671,7 @@
       "history": [],
       "createdAt": "2026-07-12T06:10:00.000Z",
       "id": "i-20260712-ma34",
-      "description": "[discovery] Outreach day-summary: 2026-07-11 sent 8/10 (Golds Gym India customer.care@goldsgym.in; Earthful care@earthful.me; Physique Expert mahesh@physiqueexpert.in; Nutrova support@nutrova.com; Two Brothers Organic Farms marketing@twobrothersindia.com; Nourish You care@nourishyou.in; HealthStart contact@healthstart.co.in; Steadfast Nutrition info@steadfastnutrition.in). 2026-07-12 FULL DAY sent 10/10 (day cap hit): tick1 - Indian Nutritionist info@indiannutritionist.com; Indian Fitness Coach info@indianfitnesscoach.com; Avni Wellness care@myavni.com; The Sweet Change support@thesweetchange.com. tick2 - Villgro info@villgro.org; IIHMR Startups startups@iihmrfoundation.org; Zyla Health care@zyla.in; YKBI Pilates info@ykbipilates.com. Plus 1 owner-approved escalation send (i-20260712-61ac, ekincare redirect) to sachin.pippiri@ekincare.com. tick3 - Elevate Now info@joinelevatenow.com (companion-framing, weight-loss clinic). Running total: 42 all-time sends, 0 bounces/complaints, suppression list empty. No replies received yet to review.",
+      "description": "[discovery] Outreach day-summary: 2026-07-11 sent 8/10 (Golds Gym India <contact email>; Earthful care@earthful.me; Physique Expert <contact email>; Nutrova support@nutrova.com; Two Brothers Organic Farms marketing@twobrothersindia.com; Nourish You care@nourishyou.in; HealthStart contact@healthstart.co.in; Steadfast Nutrition info@steadfastnutrition.in). 2026-07-12 FULL DAY sent 10/10 (day cap hit): tick1 - Indian Nutritionist info@indiannutritionist.com; Indian Fitness Coach info@indianfitnesscoach.com; Avni Wellness care@myavni.com; The Sweet Change support@thesweetchange.com. tick2 - Villgro info@villgro.org; IIHMR Startups <contact email>; Zyla Health care@zyla.in; YKBI Pilates info@ykbipilates.com. Plus 1 owner-approved escalation send (i-20260712-61ac, ekincare redirect) to <contact email>. tick3 - Elevate Now info@joinelevatenow.com (companion-framing, weight-loss clinic). Running total: 42 all-time sends, 0 bounces/complaints, suppression list empty. No replies received yet to review.",
       "archivedAt": "2026-07-14T10:34:55.180Z",
       "archivedReason": "auto-log card (informational) — archived by archive-auto"
     },
@@ -20894,7 +20894,7 @@
       "createdAt": "2026-07-13T09:20:38.000Z",
       "status": "archived",
       "route": null,
-      "description": "[discovery] Outreach day-summary: 2026-07-12, 10/10 sends (incl 1 owner-approved escalation). Sends: Indian Nutritionist info@indiannutritionist.com; Indian Fitness Coach info@indianfitnesscoach.com; Avni Wellness care@myavni.com; The Sweet Change support@thesweetchange.com; Villgro info@villgro.org; IIHMR Startups startups@iihmrfoundation.org; Zyla Health care@zyla.in; YKBI Pilates info@ykbipilates.com; ekincare sachin.pippiri@ekincare.com (escalation i-20260712-61ac); Elevate Now info@joinelevatenow.com. Running total all-time: 43 sends, 0 suppressed, 0 replies flagged.",
+      "description": "[discovery] Outreach day-summary: 2026-07-12, 10/10 sends (incl 1 owner-approved escalation). Sends: Indian Nutritionist info@indiannutritionist.com; Indian Fitness Coach info@indianfitnesscoach.com; Avni Wellness care@myavni.com; The Sweet Change support@thesweetchange.com; Villgro info@villgro.org; IIHMR Startups <contact email>; Zyla Health care@zyla.in; YKBI Pilates info@ykbipilates.com; ekincare <contact email> (escalation i-20260712-61ac); Elevate Now info@joinelevatenow.com. Running total all-time: 43 sends, 0 suppressed, 0 replies flagged.",
       "author": "shakeebshaan",
       "tags": [
         "discovery",
@@ -21396,7 +21396,7 @@
       "createdAt": "2026-07-14T00:00:00.000Z",
       "status": "archived",
       "route": null,
-      "description": "[discovery] Outlets added: 2. Pitch-ready: The Indian Practitioner (Mumbai medical journal). Escalated: 1. New entries: The Indian Practitioner (first clinician-facing outlet in kit -- already published a \"Protein Deficiency in Urban India\" piece matching the macro-black-box thesis; route theindianpractitioner@gmail.com, own-site contact block verified via direct fetch), InnoHEALTH Magazine (Delhi healthcare-innovation trade mag, route corroborated only by search snippets, own /contribute/ + /contact-us/ 403-blocked on fetch, kept route-unverified, not pitched). Kit now 51 outlets (marketing/DISCOVERY_KIT.md). Checked 5 dead-ends (KreedOn, Yoga and Total Health, FoodNavigator-Asia, DocIndia, Bengaluru Health Community) plus dry fan-outs on Kannada-regional, bariatric, cricket/sports-science, gut-health, campus-health niches. Indian Practitioner pitch escalated to ESCALATIONS.md via PowerShell Add-Content.",
+      "description": "[discovery] Outlets added: 2. Pitch-ready: The Indian Practitioner (Mumbai medical journal). Escalated: 1. New entries: The Indian Practitioner (first clinician-facing outlet in kit -- already published a \"Protein Deficiency in Urban India\" piece matching the macro-black-box thesis; route <contact email>, own-site contact block verified via direct fetch), InnoHEALTH Magazine (Delhi healthcare-innovation trade mag, route corroborated only by search snippets, own /contribute/ + /contact-us/ 403-blocked on fetch, kept route-unverified, not pitched). Kit now 51 outlets (marketing/DISCOVERY_KIT.md). Checked 5 dead-ends (KreedOn, Yoga and Total Health, FoodNavigator-Asia, DocIndia, Bengaluru Health Community) plus dry fan-outs on Kannada-regional, bariatric, cricket/sports-science, gut-health, campus-health niches. Indian Practitioner pitch escalated to ESCALATIONS.md via PowerShell Add-Content.",
       "author": "shakeebshaan",
       "tags": [
         "discovery",
@@ -21437,7 +21437,7 @@
       "createdAt": "2026-07-14T09:00:00.000Z",
       "status": "archived",
       "route": null,
-      "description": "[discovery] Outlets added: 3. Pitch-ready: Truth Be Told (The Whole Truth Foods newsletter). Escalated: 1. New entries: MediaNama (tech-policy trade, ABDM/health-data-infra angle, route tips@/editorial@medianama.com), Thrive Global India (wellbeing platform, own contributor-platform route), Truth Be Told (~25K-sub India food/fitness Substack, myth-busting angle matches macro-black-box article, route first-party quoted editor email samarth@thewholetruthfoods.com). Kit now 46 outlets (marketing/DISCOVERY_KIT.md). Truth Be Told pitch escalated to ESCALATIONS.md (write-gate open this tick).",
+      "description": "[discovery] Outlets added: 3. Pitch-ready: Truth Be Told (The Whole Truth Foods newsletter). Escalated: 1. New entries: MediaNama (tech-policy trade, ABDM/health-data-infra angle, route tips@/editorial@medianama.com), Thrive Global India (wellbeing platform, own contributor-platform route), Truth Be Told (~25K-sub India food/fitness Substack, myth-busting angle matches macro-black-box article, route first-party quoted editor email <contact email>). Kit now 46 outlets (marketing/DISCOVERY_KIT.md). Truth Be Told pitch escalated to ESCALATIONS.md (write-gate open this tick).",
       "author": "shakeebshaan",
       "tags": [
         "discovery",
@@ -21553,7 +21553,7 @@
       "createdAt": "2026-07-14T09:21:36.000Z",
       "status": "archived",
       "route": null,
-      "description": "[discovery] Outreach day-summary: 2026-07-13, 3/10 sends (tick1 only, no further ticks ran that day). Sends: Farmley social@farmley.com (D2C healthy snacks); Phab care@getphab.com (macro-first protein snacks, pre-Series A); SuperLiving connect@superlivingapp.com (health tracking app, companion framing). Running total all-time: 46 sends, 0 suppressed, 0 replies/bounces flagged. Note: 2026-07-14 06:00 UTC tick hit claude-sonnet-5 session usage limit before any work (exit=1, nothing sent) - this card covers 07-13 only.",
+      "description": "[discovery] Outreach day-summary: 2026-07-13, 3/10 sends (tick1 only, no further ticks ran that day). Sends: Farmley <contact email> (D2C healthy snacks); Phab care@getphab.com (macro-first protein snacks, pre-Series A); SuperLiving connect@superlivingapp.com (health tracking app, companion framing). Running total all-time: 46 sends, 0 suppressed, 0 replies/bounces flagged. Note: 2026-07-14 06:00 UTC tick hit claude-sonnet-5 session usage limit before any work (exit=1, nothing sent) - this card covers 07-13 only.",
       "author": "shakeebshaan",
       "tags": [
         "discovery",
@@ -21949,7 +21949,7 @@
       "fix": null,
       "history": [],
       "route": null,
-      "description": "[discovery] Outlets added: 3. Pitch-ready: BioVoiceNews. Escalated: 1. New this tick: BioVoiceNews (India B2B bioscience/healthtech/agritech trade, route own-site verified rk@biovoicenews.com / connect@biovoicenews.com — pitch-ready, escalated), Human Capital Online (India HR-trade, route editorial@humancapitalonline.com via own-site page but search-snippet-corroborated only, kept researched), WeRIndia/HealthyLife (India lifestyle contribution platform, route own-site verified admin@werindia.com, kept researched, lower-tier backlink outlet). Kit now 54 outlets. Full pitch text + route logged to ESCALATIONS.md, never auto-sent.",
+      "description": "[discovery] Outlets added: 3. Pitch-ready: BioVoiceNews. Escalated: 1. New this tick: BioVoiceNews (India B2B bioscience/healthtech/agritech trade, route own-site verified <contact email> / connect@biovoicenews.com — pitch-ready, escalated), Human Capital Online (India HR-trade, route editorial@humancapitalonline.com via own-site page but search-snippet-corroborated only, kept researched), WeRIndia/HealthyLife (India lifestyle contribution platform, route own-site verified admin@werindia.com, kept researched, lower-tier backlink outlet). Kit now 54 outlets. Full pitch text + route logged to ESCALATIONS.md, never auto-sent.",
       "author": "shakeebshaan",
       "tags": [
         "discovery",
@@ -22251,7 +22251,7 @@
       "createdAt": "2026-07-15T19:23:22.169Z",
       "status": "archived",
       "route": "",
-      "description": "[discovery] Outreach day-summary: 2026-07-14 sends (4/10) - 1. NutriCrate (D2C chemical-free food, collab program) -> collab@nutricrate.in | 2. Roshni Sanghvi (Bangalore nutritionist, 15k+ clients) -> info@roshnisanghvi.com | 3. Pazcare (corporate wellness broker) -> support@pazcare.com | 4. Protein Pantry (Delhi D2C protein brand) -> support@proteinpantry.in. Running total: 50 all-time sends (per ledger.json). No replies/complaints flagged. 2026-07-15 tick 1: 2 more sent (NSRCEL Healthcare Incubation Program -> healthcare@nsrcel.iimb.ac.in; Foods & Nutrition Clinic/Silky Mahajan -> info@foodsandnutrition.in), day total 2/10.",
+      "description": "[discovery] Outreach day-summary: 2026-07-14 sends (4/10) - 1. NutriCrate (D2C chemical-free food, collab program) -> <contact email> | 2. Roshni Sanghvi (Bangalore nutritionist, 15k+ clients) -> info@roshnisanghvi.com | 3. Pazcare (corporate wellness broker) -> support@pazcare.com | 4. Protein Pantry (Delhi D2C protein brand) -> support@proteinpantry.in. Running total: 50 all-time sends (per ledger.json). No replies/complaints flagged. 2026-07-15 tick 1: 2 more sent (NSRCEL Healthcare Incubation Program -> <contact email>; Foods & Nutrition Clinic/Silky Mahajan -> info@foodsandnutrition.in), day total 2/10.",
       "tags": [
         "discovery",
         "auto"
@@ -22500,7 +22500,7 @@
       "createdAt": "2026-07-17T18:06:18.460Z",
       "status": "archived",
       "route": "",
-      "description": "[discovery] Outreach day-summary: 2026-07-16 tick 2 sends (4/10, day total 7/10) - 1. UR.Life corporate wellness -> enquiries@urlife.co.in | 2. DY Nutrition (sports nutrition coaching) -> contact@dynutrition.in | 3. Fit Street/Ball Street (fitness content/coaching) -> ceo@ballstreet.club | 4. FITPASS (fitness marketplace/HR benefits) -> care@fitpass.co.in. 2026-07-17 tick 1 (3/10): Dietician Richa Doshi (Mumbai clinical dietitian) -> healthstudio2020@gmail.com | Loop Health (corporate wellness/insurance broker) -> info@loophealth.com | CIIE.CO (IIM Ahmedabad healthcare accelerator) -> write@ciie.co. Running total: 62 all-time sends (per ledger.json). No replies/complaints flagged.",
+      "description": "[discovery] Outreach day-summary: 2026-07-16 tick 2 sends (4/10, day total 7/10) - 1. UR.Life corporate wellness -> enquiries@urlife.co.in | 2. DY Nutrition (sports nutrition coaching) -> contact@dynutrition.in | 3. Fit Street/Ball Street (fitness content/coaching) -> <contact email> | 4. FITPASS (fitness marketplace/HR benefits) -> care@fitpass.co.in. 2026-07-17 tick 1 (3/10): Dietician Richa Doshi (Mumbai clinical dietitian) -> <contact email> | Loop Health (corporate wellness/insurance broker) -> info@loophealth.com | CIIE.CO (IIM Ahmedabad healthcare accelerator) -> write@ciie.co. Running total: 62 all-time sends (per ledger.json). No replies/complaints flagged.",
       "tags": [
         "discovery",
         "auto"
@@ -22610,7 +22610,7 @@
       "createdAt": "2026-07-18T14:23:00.000Z",
       "status": "archived",
       "route": "",
-      "description": "[discovery] Outreach day-summary: 2026-07-17 tick 2 sends (3/10, day total 6/10) - 1. Miduty (PCOS/thyroid nutraceutical D2C) -> troublehunters@miduty.in | 2. FITTR (online fitness/nutrition coaching community) -> support@fittr.com | 3. iTIC IIT Hyderabad (deep-tech incubator, MedTech/Wellness) -> contact@itic.iith.ac.in. 2026-07-18 tick 1 (2/10 so far): iMuscles Nutrition (protein/supplement D2C) -> support@imuscles.in | Chain Fitness India (gym chain, corporate wellness) -> support@chainfitness.in. Running total: 67 all-time sends (per ledger.json). No replies/complaints flagged.",
+      "description": "[discovery] Outreach day-summary: 2026-07-17 tick 2 sends (3/10, day total 6/10) - 1. Miduty (PCOS/thyroid nutraceutical D2C) -> <contact email> | 2. FITTR (online fitness/nutrition coaching community) -> support@fittr.com | 3. iTIC IIT Hyderabad (deep-tech incubator, MedTech/Wellness) -> contact@itic.iith.ac.in. 2026-07-18 tick 1 (2/10 so far): iMuscles Nutrition (protein/supplement D2C) -> support@imuscles.in | Chain Fitness India (gym chain, corporate wellness) -> support@chainfitness.in. Running total: 67 all-time sends (per ledger.json). No replies/complaints flagged.",
       "tags": [
         "discovery",
         "auto"
@@ -23323,7 +23323,7 @@
     {
       "id": "i-20260728-out1",
       "title": "[discovery] Outreach day-summary: 2026-07-20 + 2026-07-21 catch-up",
-      "description": "[discovery] Outreach day-summary: catch-up card (prior tick crashed on usage limit, missed filing). 2026-07-20 (10/10 across 3 ticks): Eat Better Co care@eatbetterco.com, Go Zero care@letsgozero.in, ToneOp support@toneop.com, SAMA Studio namaste@samastudio.in, Q-Slim qslimfitness@gmail.com, YourTrainer yourtrainerbusiness@gmail.com, Avyukt Healthcare info@avyukthealthcare.com, Spot Check Global info@spot-check.com, GetIndiaFit contact@getindiafit.com, Vanakkam Coach vanakamcoach@gmail.com. 2026-07-21 (7/10 across 2 ticks): DUSQ info@dusq.com, Tiggle hello@thetiggle.com, DietEdge dietedgeclinic@gmail.com, NutriDate w/Priyanka info@nutridatewithpriyanka.com, Dietician Geetanjali gmnclinic@gmail.com, NAABFIT info@naabfit.com, A Next Rep aditya@anextrarep.com. Running total: 93 all-time sends. No replies/complaints found in ESCALATIONS.md - nothing suppressed. 2026-07-22 through 2026-07-27: zero sends, all ticks hit claude-sonnet-5 usage limit before work started (confirmed via missing log files). Resumed 2026-07-28.",
+      "description": "[discovery] Outreach day-summary: catch-up card (prior tick crashed on usage limit, missed filing). 2026-07-20 (10/10 across 3 ticks): Eat Better Co care@eatbetterco.com, Go Zero care@letsgozero.in, ToneOp support@toneop.com, SAMA Studio namaste@samastudio.in, Q-Slim <contact email>, YourTrainer <contact email>, Avyukt Healthcare info@avyukthealthcare.com, Spot Check Global info@spot-check.com, GetIndiaFit contact@getindiafit.com, Vanakkam Coach <contact email>. 2026-07-21 (7/10 across 2 ticks): DUSQ info@dusq.com, Tiggle hello@thetiggle.com, DietEdge <contact email>, NutriDate w/Priyanka info@nutridatewithpriyanka.com, Dietician Geetanjali <contact email>, NAABFIT info@naabfit.com, A Next Rep <contact email>. Running total: 93 all-time sends. No replies/complaints found in ESCALATIONS.md - nothing suppressed. 2026-07-22 through 2026-07-27: zero sends, all ticks hit claude-sonnet-5 usage limit before work started (confirmed via missing log files). Resumed 2026-07-28.",
       "tags": [
         "discovery",
         "auto"
@@ -23337,7 +23337,7 @@
       "id": "i-20260802-tnm1",
       "createdAt": "2026-08-02T18:36:03.000Z",
       "route": null,
-      "description": "[discovery] Outlets added: 1. Pitch-ready: The News Minute (thenewsminute.com, Bengaluru-HQ South India regional news; route email@thenewsminute.com verified on own /about-us page). Escalated: 1. Re-confirmed 2 prior dead-ends (ParentCircle, FoodNavigator-Asia) — not re-added.",
+      "description": "[discovery] Outlets added: 1. Pitch-ready: The News Minute (thenewsminute.com, Bengaluru-HQ South India regional news; route <contact email> verified on own /about-us page). Escalated: 1. Re-confirmed 2 prior dead-ends (ParentCircle, FoodNavigator-Asia) — not re-added.",
       "author": "shakeebshaan",
       "tags": [
         "discovery",
@@ -23377,7 +23377,7 @@
       "id": "i-20260804-out2",
       "status": "archived",
       "title": "Outreach day-summary update: 2026-08-04 tick2",
-      "description": "[discovery] Outreach day-summary: 2026-08-04 tick2 (4 sends, adds to card i-20260804-out1 which covered tick1 3 sends): Coach Deepak (Chennai online personal trainer) -> coachdeepak22@gmail.com, Chennai Nutrition Coach (11yrs, 20000+ clients) -> coach@chennainutrition.com, Dhara Madlani (Ahmedabad diabetes dietician) -> dt.dharamadlani@gmail.com, Healthify by Anu (Pune diet/health coach) -> healthifybyanu@gmail.com. Day total 2026-08-04: 7/10 sends, 3 remaining. All-time total 109 sends. No replies/complaints found in ESCALATIONS.md - nothing to suppress.",
+      "description": "[discovery] Outreach day-summary: 2026-08-04 tick2 (4 sends, adds to card i-20260804-out1 which covered tick1 3 sends): Coach Deepak (Chennai online personal trainer) -> <contact email>, Chennai Nutrition Coach (11yrs, 20000+ clients) -> <contact email>, Dhara Madlani (Ahmedabad diabetes dietician) -> <contact email>, Healthify by Anu (Pune diet/health coach) -> <contact email>. Day total 2026-08-04: 7/10 sends, 3 remaining. All-time total 109 sends. No replies/complaints found in ESCALATIONS.md - nothing to suppress.",
       "tags": [
         "discovery",
         "auto"
@@ -23425,7 +23425,7 @@
       "imagePrivate": false,
       "fix": null,
       "history": [],
-      "description": "[discovery] Outreach day-summary: 2026-08-03 tick2 (4 sends, not yet covered by prior card i-20260803-out1): Nidhi Nigam (Bangalore health coach) -> nidnigam@yahoo.com, Urfitbuddy/Biswajit Sahoo (Bangalore trainer) -> support@urfitbuddy.com, Train with Mayank/Healthy Hustle (Ahmedabad coach) -> mayank@healthyhustle.live, BodyTune Studios/Debjit Das (Kolkata coach) -> bodytune.official@gmail.com. Day total 2026-08-03: 8/10 sends. 2026-08-04 tick1 (3 sends): FIT N FUEL STUDIO (Ahmedabad studio) -> fitnfuelstudio@gmail.com, FitCulture by Tanya (Chandigarh nutritionist) -> info@fitculturebytanya.com, Fitmantra (Surat diet clinic) -> hello@fitmantra.com. Day total 2026-08-04: 3/10 sends so far, 7 remaining. Regional-language/city individual-coach angle (Gujarati, Punjabi, Bengali, Kannada) continues to outperform the exhausted D2C/funding-news bench. All-time total 105 sends. No replies/complaints found in ESCALATIONS.md - nothing to suppress.",
+      "description": "[discovery] Outreach day-summary: 2026-08-03 tick2 (4 sends, not yet covered by prior card i-20260803-out1): Nidhi Nigam (Bangalore health coach) -> <contact email>, Urfitbuddy/Biswajit Sahoo (Bangalore trainer) -> support@urfitbuddy.com, Train with Mayank/Healthy Hustle (Ahmedabad coach) -> <contact email>, BodyTune Studios/Debjit Das (Kolkata coach) -> <contact email>. Day total 2026-08-03: 8/10 sends. 2026-08-04 tick1 (3 sends): FIT N FUEL STUDIO (Ahmedabad studio) -> <contact email>, FitCulture by Tanya (Chandigarh nutritionist) -> info@fitculturebytanya.com, Fitmantra (Surat diet clinic) -> hello@fitmantra.com. Day total 2026-08-04: 3/10 sends so far, 7 remaining. Regional-language/city individual-coach angle (Gujarati, Punjabi, Bengali, Kannada) continues to outperform the exhausted D2C/funding-news bench. All-time total 105 sends. No replies/complaints found in ESCALATIONS.md - nothing to suppress.",
       "archivedAt": "2026-08-06T12:27:12.661Z",
       "archivedReason": "auto-log card (informational) — archived by archive-auto"
     },
@@ -23594,7 +23594,7 @@
       "id": "i-20260804-out3",
       "status": "archived",
       "title": "Outreach day-summary update: 2026-08-04 tick3 (day complete, 10/10)",
-      "description": "[discovery] Outreach day-summary: 2026-08-04 tick3 (3 sends, day now complete 10/10 - closes out card i-20260804-out1 tick1 + i-20260804-out2 tick2): Dr. Sharvari Inamdar (Pune nutritionist) -> contact@drsharvariinamdar.com, Luna Jaiswal (Lucknow dietitian) -> addlife.lko@gmail.com, Dr. Preeti Shukla / Nutrineeds (Indore dietitian) -> preetishukla75@gmail.com. Day total 2026-08-04: 10/10 sends (tick1: FIT N FUEL STUDIO, FitCulture by Tanya, Fitmantra; tick2: Coach Deepak, Chennai Nutrition Coach, Dhara Madlani, Healthify by Anu; tick3: above 3). All-time total 112 sends. No replies/complaints found in ESCALATIONS.md - nothing to suppress.",
+      "description": "[discovery] Outreach day-summary: 2026-08-04 tick3 (3 sends, day now complete 10/10 - closes out card i-20260804-out1 tick1 + i-20260804-out2 tick2): Dr. Sharvari Inamdar (Pune nutritionist) -> contact@drsharvariinamdar.com, Luna Jaiswal (Lucknow dietitian) -> <contact email>, Dr. Preeti Shukla / Nutrineeds (Indore dietitian) -> <contact email>. Day total 2026-08-04: 10/10 sends (tick1: FIT N FUEL STUDIO, FitCulture by Tanya, Fitmantra; tick2: Coach Deepak, Chennai Nutrition Coach, Dhara Madlani, Healthify by Anu; tick3: above 3). All-time total 112 sends. No replies/complaints found in ESCALATIONS.md - nothing to suppress.",
       "tags": [
         "discovery",
         "auto"
@@ -23621,7 +23621,7 @@
       "id": "i-20260720-out1",
       "createdAt": "2026-07-20T06:10:00.000Z",
       "route": null,
-      "description": "[discovery] Outreach day-summary: 2026-07-19 sends (9/10 across 3 ticks) - DERBI Foundation (info@derbifoundation.com, healthcare incubator), Stroom Protein Bar (care@stroom.in, D2C protein bar collab), Explosive Whey (contact@explosivewhey.com, supplement partnerships), Plum (connect@plumhq.com, employee benefits platform), Sprink (contact@sprink.online, tiffin/cafeteria collab), Fitmeals (info@fitmeals.co.in, meal subscription), 1to1Help (b2bmarketing@1to1help.net, EAP wellbeing), Pluxee India (consumer@care.pluxee.in, employee benefits), Real Whey (support@realwhey.in, D2C sports nutrition). All-time total 76 sends. No replies/complaints found in ESCALATIONS.md - nothing to suppress. Running total: 76 all-time as of 2026-07-20.",
+      "description": "[discovery] Outreach day-summary: 2026-07-19 sends (9/10 across 3 ticks) - DERBI Foundation (info@derbifoundation.com, healthcare incubator), Stroom Protein Bar (care@stroom.in, D2C protein bar collab), Explosive Whey (contact@explosivewhey.com, supplement partnerships), Plum (connect@plumhq.com, employee benefits platform), Sprink (contact@sprink.online, tiffin/cafeteria collab), Fitmeals (info@fitmeals.co.in, meal subscription), 1to1Help (<contact email>, EAP wellbeing), Pluxee India (<contact email>, employee benefits), Real Whey (support@realwhey.in, D2C sports nutrition). All-time total 76 sends. No replies/complaints found in ESCALATIONS.md - nothing to suppress. Running total: 76 all-time as of 2026-07-20.",
       "author": "shakeebshaan",
       "tags": [
         "discovery",
@@ -23719,7 +23719,7 @@
       "createdAt": "2026-08-11T12:03:17.807Z",
       "status": "archived",
       "route": null,
-      "description": "[discovery] Outreach day-summary: 2026-08-11 tick1 (4 sends, day total 4/10): Dt. Neetu Gupta / NutriDiet by Neetu (Nagpur) -> neets.4ever@gmail.com, Nt. Hemlata Alawadhi / Guiding You (Kanpur) -> nt.hemlataalawadhi.guidingyou@gmail.com, Sparsh Diet Clinic / Dt. Suchi Srivastava (Kanpur) -> info@sparshdietclinic.com, Dt. Divya Gandhi Nutrition (Kanpur) -> info@ntdivyagandhi.com. All-time total 120 sends. No replies/complaints found in ESCALATIONS.md - nothing to suppress.",
+      "description": "[discovery] Outreach day-summary: 2026-08-11 tick1 (4 sends, day total 4/10): Dt. Neetu Gupta / NutriDiet by Neetu (Nagpur) -> <contact email>, Nt. Hemlata Alawadhi / Guiding You (Kanpur) -> <contact email>, Sparsh Diet Clinic / Dt. Suchi Srivastava (Kanpur) -> info@sparshdietclinic.com, Dt. Divya Gandhi Nutrition (Kanpur) -> info@ntdivyagandhi.com. All-time total 120 sends. No replies/complaints found in ESCALATIONS.md - nothing to suppress.",
       "imagePath": null,
       "imagePaths": [],
       "imageCommit": null,
@@ -23781,7 +23781,7 @@
       "id": "i-20260810-out1",
       "status": "archived",
       "title": "Outreach day-summary: 2026-08-10 tick1 (4 sends)",
-      "description": "[discovery] Outreach day-summary: 2026-08-10 tick1 (4 sends, day total 4/10): Shape and Strength / Dr. Yogita Mandhyaan (Kolkata dietician) -> shapeandstrength@gmail.com, Parims Nutrition / Parimala (Coimbatore dietician) -> parimala@parimsnutrition.com, Punjabi Fitness (online coaching) -> officialpunjabifitness@gmail.com, NutriAdvice / Nidhi Sawhney (Gujarat dietician, 14yrs) -> nutriadvice2012@gmail.com. Gap note: 2026-08-05 through 2026-08-09 all ticks hit the claude-sonnet-5 usage limit before any work (confirmed via missing/empty log files) - no sends those days, nothing to catch up (empty days need no summary card). All-time total 116 sends. No replies/complaints found in ESCALATIONS.md - nothing to suppress.",
+      "description": "[discovery] Outreach day-summary: 2026-08-10 tick1 (4 sends, day total 4/10): Shape and Strength / Dr. Yogita Mandhyaan (Kolkata dietician) -> <contact email>, Parims Nutrition / Parimala (Coimbatore dietician) -> <contact email>, Punjabi Fitness (online coaching) -> <contact email>, NutriAdvice / Nidhi Sawhney (Gujarat dietician, 14yrs) -> <contact email>. Gap note: 2026-08-05 through 2026-08-09 all ticks hit the claude-sonnet-5 usage limit before any work (confirmed via missing/empty log files) - no sends those days, nothing to catch up (empty days need no summary card). All-time total 116 sends. No replies/complaints found in ESCALATIONS.md - nothing to suppress.",
       "tags": [
         "discovery",
         "auto"

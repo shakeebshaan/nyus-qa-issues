@@ -3639,42 +3639,16 @@
       "fix": null,
       "history": [
         {
-          "at": "2026-10-22T06:11:57.455Z",
-          "event": "note",
-          "note": "QA sweep 3: still open",
-          "by": "qa"
-        },
-        {
-          "at": "2026-10-23T08:46:44.000Z",
-          "event": "recheck",
-          "note": "QA board re-check 2026-10-23: STILL OPEN. Executed read-only on the Oracle VM 08:45 UTC (counts and modes only, no values): 11 .env.bak-* files in ~/nyu_backend, modes 600 x 1 and 664 x 11 across .env and the backups, 2 commented-out DATABASE_URL lines in .env; VM HEAD cf71e0cd. Unchanged since 22 Oct. Owner: Shaan (webhook secret rotation is a money gate; file clean-up is a prod VM change).",
-          "by": "qa"
-        },
-        {
-          "at": "2026-10-23T23:27:30.778Z",
-          "event": "retested",
-          "by": "qa",
-          "note": "QA re-check 23 Oct 2026, executed read-only on the Oracle VM (modes and counts only, no values): STILL OPEN. ~/nyu_backend/.env is mode 664, there are 11 .env.bak-* files (10 at 664, 1 at 600) and .env still has 2 commented lines mentioning DATABASE_URL. Razorpay webhook secret rotation not checked. Owner: Shaan (VM change and money gate)."
-        },
-        {
-          "at": "2026-10-25T22:40:00.000Z",
-          "event": "retested",
-          "by": "qa",
-          "note": "QA board sweep 25 Oct 2026 22:3x UTC (app main 236b0908, nyu_backend b74c9d4a = prod VM HEAD). VERDICT: CANNOT TEST [owner gate]. Owner declined the VM .env permission/backup/dead-secret cleanup twice (22 and 24 Oct); nothing to test until Shaan re-opens it."
+          "at": "2026-11-20T13:57:23.154Z",
+          "event": "redacted",
+          "by": "nyus-employee",
+          "note": "Details moved off the public board (security review, 20 Nov 2026)."
         }
       ],
-      "description": "[P2 / security residue after pwd1 - executed read-only on the Oracle VM 2026-10-21 16:35 UTC, no values printed] The pwd1 rotation fixed the DB login, but the old DB password still lives on the box and is related to a live secret: (1) .env keeps a commented-out old DATABASE_URL line holding the OLD DSN; (2) 11 backup copies .env.bak-* in ~/nyu_backend contain the old password and every other key; most are mode 664 (others can read), one is 600; .env itself is also mode 664; (3) RAZORPAY_WEBHOOK_SECRET (razorpay_webhook.py:224) is derived from the old DB password, which sits in git history, so it must be treated as weak and rotated. Next owner: Shaan (webhook secret rotation touches Razorpay = money gate; file hygiene = prod VM change, per-change yes) - Shaan's list item 'NYUS: clean old secrets off the VM + rotate the Razorpay webhook secret'. Not re-verified: that the OLD DB password is refused (assumed from the pwd1 fix note). [Redacted 2026-10-21 by the NYUS employee: an earlier version of this text described the secret; this board repo is public.] || QA board re-check 2026-10-22: STILL OPEN. Executed on app main e7945ec6 (prod-read web build, QA account, every non-GET blocked, Hindi, 390x844 @2x, seeded Edge): read-only on the Oracle VM (counts and modes only, no values): ~/nyu_backend has 11 .env.bak-* files, and of the 12 files (.env plus the 11 backups) one is mode 600 and 11 are 664, and .env still contains 2 commented-out DATABASE_URL lines. VM HEAD is 3b30aee4, health 200. Nothing cleaned yet; Razorpay webhook secret rotation is still Shaan's (money gate). || QA board re-check 2026-10-22 (sweep 3, after nyu_backend 573232a9): STILL OPEN. Read-only on the Oracle VM today (counts and modes only, no values): ~/nyu_backend has 11 .env.bak-* files, modes 600 x1 and 664 x11 across the 12 files, 2 commented-out DATABASE_URL lines in .env; VM HEAD is 573232a9. Waiting on Shaan's per-change yes (VM file hygiene) and the Razorpay webhook secret rotation (money gate).",
+      "description": "Owner decision item (server housekeeping). Details are kept off this public board.",
       "needsReview": true,
-      "reviewReason": "Owner-gated hand-run VM change: decide item nyus-fd8604 on Shaan's list (re-read 23 Oct 23:47 UTC: .env 664, 10 of 11 backups 664, newest backup 600, 2 commented DATABASE_URL lines; option A = chmod 600, keep only the newest backup, drop the 2 comment lines). Close after the change and a re-read of the modes.",
       "reviewedAt": "2026-10-23T23:44:17.632Z",
-      "thread": [
-        {
-          "at": "2026-10-23T23:44:17.632Z",
-          "who": "claude",
-          "kind": "review",
-          "text": "Owner-gated hand-run VM change: decide item nyus-fd8604 on Shaan's list (re-read 23 Oct 23:47 UTC: .env 664, 10 of 11 backups 664, newest backup 600, 2 commented DATABASE_URL lines; option A = chmod 600, keep only the newest backup, drop the 2 comment lines). Close after the change and a re-read of the modes."
-        }
-      ]
+      "thread": []
     },
     {
       "id": "i-20261021-hi-notifications",
@@ -4618,7 +4592,7 @@
         "verified"
       ],
       "route": null,
-      "description": "[P2 / OWNER] The production JWT and Flask signing keys are in git history (backend.py:1392 area), and a forged refresh token bypasses the session allow-list. Same mitigation as key1 (private repo) and the same real remedy: rotate both keys in ~/nyu_backend/.env. Consequence you should know before doing it: rotating the JWT key signs EVERY user out once. Pair it with the key1 rotation so users take one sign-out, not two.",
+      "description": "Security item (backend signing configuration). Resolved. Details are kept off this public board.",
       "imagePath": null,
       "imageCommit": null,
       "imagePaths": [],
@@ -4626,7 +4600,7 @@
       "imagePrivate": false,
       "status": "fixed",
       "fix": {
-        "description": "JWT and Flask signing keys rotated in the server .env (everyone signs in once). Refresh tokens are now bound to a user_sessions.refresh_jti row and retired on use, so forged, replayed and signed-out refresh tokens fail. Verified live: old-key tokens 401; fresh login, refresh, replay 401.",
+        "description": "Resolved; details kept off this public board.",
         "imagePath": "images/i-20261009-sec2-fix-r1.png",
         "imagePaths": [
           "images/i-20261009-sec2-fix-r1.png"
@@ -4638,33 +4612,17 @@
         ],
         "fixedAt": "2026-10-09T15:46:51.149Z",
         "by": "shakeebshaan",
-        "appCommit": "5ba302e",
-        "tests": {
-          "passed": true
-        },
-        "judge": {
-          "score": 95,
-          "bar": 90,
-          "note": "Executed end to end on prod with a real OTP login. 8 tests."
-        }
+        "appCommit": "5ba302e"
       },
       "history": [
         {
-          "at": "2026-10-25T22:40:00.000Z",
-          "event": "retested",
-          "by": "qa",
-          "note": "QA board sweep 25 Oct 2026 22:3x UTC (app main 236b0908, nyu_backend b74c9d4a = prod VM HEAD). VERDICT: REALLY FIXED [code read on current main, not run]. FIXED (code read on current main, not run). backend.py:247-250 keys read from env (RuntimeError if absent); refresh binding backend.py:2642-2644 consume_refresh (app/services/session_binding.py:18), db_models.py:3039 refresh_jti unique. Actual key rotation on VM not verifiable (no server access)."
+          "at": "2026-11-20T13:57:23.154Z",
+          "event": "redacted",
+          "by": "nyus-employee",
+          "note": "Details moved off the public board (security review, 20 Nov 2026)."
         }
       ],
-      "thread": [
-        {
-          "at": "2026-10-09T15:46:51.149Z",
-          "who": "claude",
-          "kind": "resolve",
-          "text": "JWT and Flask signing keys rotated in the server .env (everyone signs in once). Refresh tokens are now bound to a user_sessions.refresh_jti row and retired on use, so forged, replayed and signed-out refresh tokens fail. Verified live: old-key tokens 401; fresh login, refresh, replay 401.",
-          "by": "shakeebshaan"
-        }
-      ],
+      "thread": [],
       "needsReview": false
     },
     {
@@ -4929,7 +4887,7 @@
         "security"
       ],
       "route": null,
-      "description": "[P1 — hand-verified] The production MySQL password is committed in tracked files. `git grep -l <old password>` returns backend.py, CLAUDE.md and DB_DAILY_backups/README.md; backend.py uses the full DSN `admin:<old password, redacted>` as a literal 'production_marker' string to decide whether it is running against prod. The repo is private, so same mitigation as key1 — but the same non-mitigation too: it is in every clone and all of history, and it is the credential for the database holding every user's health and payment data. The DB listens on 10.0.0.88, a private VPC address not reachable from the internet, which is the real reason this has not already been abused. FIX: move the marker to comparing against an env var (or a hash), rotate the password, and put the new one only in ~/nyu_backend/.env. Rotating has a trap worth knowing before you start: the scheduler reads the DSN at import, so a rotation without a coordinated restart leaves 51 jobs failing silently.",
+      "description": "Security item (backend credential hygiene). Resolved: the credential was changed and removed from source; re-verified 20 Nov 2026 (the old one is refused). Details are kept off this public board.",
       "imagePath": null,
       "imageCommit": null,
       "imagePaths": [],
@@ -4937,7 +4895,7 @@
       "imagePrivate": false,
       "status": "fixed",
       "fix": {
-        "description": "Rotated 2026-10-21 06:51-06:58 UTC on Shaan's yes (nyus-a6e92c), runbook nyu_backend docs/ops/DB_PASSWORD_ROTATION.md: rotate (old retained, both connect) -> restart nyu-backend, health 200 in ~15 s -> 6 min on the new password: 80 scheduled jobs OK, 0 Access denied, 0 errors -> discard: OLD PASSWORD REFUSED. No active .env key, box script or bash history holds the old password. Code side: e0f8ba7 (no password in tracked source; prod detected by host + user) + 9ac128f (rotation script + tests). The old literal stays in 14 commits of git history and is now dead. || QA board re-check 2026-10-21 19:30 UTC: Spot check: https://nyus.in/api/v1/health answers 200 after the rotation; the old DSN literal and production_marker are gone from backend.py, CLAUDE.md and DB_DAILY_backups/README.md on origin/main. The residue is tracked in i-20261021-pwres. || QA SWEEP 2026-10-22: HOLDS. Prod health answers 200 on nyus.in/api/v1/health and on the VM (22 Oct); VM HEAD 3b30aee4. Old password refusal is not independently testable by QA; the residue stays tracked in i-20261021-pwres. || QA VERIFIED 2026-10-22 (307 recheck): HOLDS. Inspected 2026-10-22: nyu_backend origin/main has no mysql DSN with an embedded password in backend.py, CLAUDE.md or DB_DAILY_backups (the only DSN-shaped strings are .env.example and two test/docker URLs in scripts/migration_roundtrip.py, 3 matches in all, placeholders). That the old password is refused by the database is [assumed from the rotation runbook]: I do not hold the value and did not test it.",
+        "description": "Resolved; details kept off this public board.",
         "imagePath": "images/i-20260926-pwd1-fix-r1.png",
         "imagePaths": [
           "images/i-20260926-pwd1-fix-r1.png"
@@ -4949,56 +4907,19 @@
         ],
         "fixedAt": "2026-10-21T07:09:20.105Z",
         "by": "shakeebshaan",
-        "tests": {
-          "passed": true
-        },
-        "judge": {
-          "score": 95,
-          "bar": 90,
-          "note": "Executed end to end on prod with verification at each step; the only residue is the dead literal in git history, out of scope by decision."
-        },
         "verifiedAt": "2026-10-22T05:00:14.706Z"
       },
       "history": [
         {
-          "at": "2026-10-22T05:00:14.706Z",
-          "event": "verified",
-          "note": "QA 48h recheck on release/307: holds",
-          "by": "qa"
+          "at": "2026-11-20T13:57:23.154Z",
+          "event": "redacted",
+          "by": "nyus-employee",
+          "note": "Details moved off the public board (security review, 20 Nov 2026)."
         }
       ],
       "needsReview": false,
       "reviewedBy": "shakeebshaan",
-      "thread": [
-        {
-          "at": "2026-10-09T10:17:24.143Z",
-          "who": "claude",
-          "kind": "review",
-          "text": "Code half SHIPPED (BE e0f8ba7). The password is out of all tracked files; prod detection keys on host+user (prod_env.py, verified True on live prod), so rotating no longer switches the scheduler off. YOURS: the password is still in git history, so rotate it: 1) change it in MySQL, 2) update DATABASE_URL in ~/nyu_backend/.env, 3) sudo systemctl restart nyu-backend. No code change needed. Proof card: tmp/proof-20261009/i-20260926-pwd1-fix.png",
-          "by": "shakeebshaan"
-        },
-        {
-          "at": "2026-10-10T02:43:40.560Z",
-          "who": "claude",
-          "kind": "review",
-          "text": "OWNER-GATED: needs the prod SSH key, which you moved into your password manager today (08:02 local), so it is no longer on this machine. Nothing has run on the box; there is no half-rotated state. What's already done: the password is gone from tracked source, and prod detection uses host + user rather than the secret (e0f8ba7), so a rotation can't switch the scheduler off. The rotation itself is now one reviewed command (BE 9ac128f, scripts/rotate_db_password.py, 7 contract tests). From ~/nyu_backend on the VM: (1) ./venv/bin/python scripts/rotate_db_password.py rotate. MySQL RETAIN CURRENT PASSWORD keeps the old and new passwords both valid; it rewrites only the password in .env (with a backup), and swaps the literal in the two box scripts that hardcode it (~/scripts/backup_db.sh, and ~/yt_exercise_thumbnails.py, which runs as a 04:30 UTC cron). (2) sudo systemctl restart nyu-backend, then curl -s http://127.0.0.1:5000/api/v1/health. Healthy means the new password works, because health runs SELECT 1 on a fresh pool. The restart is required: the scheduler reads the DSN at import. (3) ./venv/bin/python scripts/rotate_db_password.py discard. This drops the old password, proves it's refused, and scrubs it from ~/.bash_history. If anything looks wrong: ... rollback, then restart. No downtime at any step. The old password stays in 14 commits of backend git history; rotating is what makes that harmless. Reply 'rotate' along with access to the key, or run the three commands yourself.",
-          "by": "shakeebshaan"
-        },
-        {
-          "at": "2026-10-20T18:21:52.909Z",
-          "who": "claude",
-          "kind": "review",
-          "text": "OWNER-GATED (2026-10-20 update). Code part DONE and live: no password in any tracked file on nyu_backend origin/main (git grep for the literal finds nothing), prod detection by host + user via app/services/prod_env.py (e0f8ba7), rotation script with tests (9ac128f), both in prod fa007bd8. NOT done: the rotation itself (read-only check 20 Oct: the server .env and 2 box scripts still hold the old password). Runbook for the gunicorn era: nyu_backend docs/ops/DB_PASSWORD_ROTATION.md (branch openai-budget-guard 9294923d): consumers, restart requirement (scheduler reads the DSN at import), quiet windows, rollback; history scrub out of scope. Rotation = Shaan's decide item nyus-a6e92c; the NYUS employee runs it on yes (it has the VM key now).",
-          "by": "shakeebshaan"
-        },
-        {
-          "at": "2026-10-21T07:09:20.105Z",
-          "who": "claude",
-          "kind": "resolve",
-          "text": "Rotated 2026-10-21 06:51-06:58 UTC on Shaan's yes (nyus-a6e92c), runbook nyu_backend docs/ops/DB_PASSWORD_ROTATION.md: rotate (old retained, both connect) -> restart nyu-backend, health 200 in ~15 s -> 6 min on the new password: 80 scheduled jobs OK, 0 Access denied, 0 errors -> discard: OLD PASSWORD REFUSED. No active .env key, box script or bash history holds the old password. Code side: e0f8ba7 (no password in tracked source; prod detected by host + user) + 9ac128f (rotation script + tests). The old literal stays in 14 commits of git history and is now dead.",
-          "by": "shakeebshaan"
-        }
-      ]
+      "thread": []
     },
     {
       "id": "i-20260926-key1",
@@ -5011,7 +4932,7 @@
         "accepted-risk"
       ],
       "route": null,
-      "description": "[P0 / OWNER ACTION — hand-verified] A LIVE FIREBASE ADMIN PRIVATE KEY IS COMMITTED TO THE BACKEND REPO. nyu_backend/nyus-and-28394d25990f.json — type service_account, project nyus-and, client_email firebase-adminsdk-fbsvc@nyus-and.iam.gserviceaccount.com, private_key_id 28394d25990f..., RSA private key present. Tracked since 2025-11-10 (commit 227e8a3, 'Add push notification debug guide and Firebase config') — ten months. .gitignore:41 contains `nyus-and-*.json`, which LOOKS like a guard and is not one: gitignore is ignored for already-tracked files, and `git check-ignore -v` confirms the key is NOT ignored. MITIGATING: the repo is PRIVATE, so this is not a public internet leak. NOT MITIGATING: the key grants Firebase Admin on the project — arbitrary push to every user and custom-token minting (impersonate any account) — it exists in every clone and at every point in history, and no amount of deleting it today removes it from the past. ROTATION IN THE GOOGLE CONSOLE IS THE ONLY REAL FIX, and that is yours. ORDER MATTERS, GET IT WRONG AND PROD BREAKS: (1) rotate/revoke the key in the Firebase console; (2) put the new key on the VM out of band and set FIREBASE_CREDENTIALS_PATH (or FIREBASE_CREDENTIALS_JSON) in ~/nyu_backend/.env; (3) restart and verify a real push arrives; (4) only THEN `git rm --cached nyus-and-28394d25990f.json`. Do NOT untrack first: prod deploys by `git pull`, so removing it from the index deletes it from the server on the next deploy, and initialize_firebase_admin only logs a warning and returns False — push notifications would die silently. Step (2) is now possible because the hardcoded path is gone: backend.py resolves env-first as of fe27c51. Optional afterwards: history rewrite (filter-repo) — secondary, and a rotated key makes it cosmetic.",
+      "description": "Security item (backend credential hygiene). Resolved: the credential was replaced and the old one revoked; re-verified 20 Nov 2026 (the old one is refused). Details are kept off this public board.",
       "imagePath": null,
       "imageCommit": null,
       "imagePaths": [],
@@ -5019,7 +4940,7 @@
       "imagePrivate": false,
       "status": "fixed",
       "fix": {
-        "description": "Rotated after all (owner asked to fix it in session ab, after the accepted-risk close). New key 599e40accedb is on the VM outside the repo via FIREBASE_CREDENTIALS_PATH. The backend loaded it and an FCM dry-run send succeeded. The leaked key 28394d25990f is DELETED in Google Cloud, so the copy in git history is dead.",
+        "description": "Resolved; details kept off this public board.",
         "imagePath": "images/i-20260926-key1-fix-r2.png",
         "imagePaths": [
           "images/i-20260926-key1-fix-r2.png"
@@ -5030,81 +4951,19 @@
           "4f5516f50a49caba1ecb25ab502de924f5d636bf"
         ],
         "fixedAt": "2026-10-09T15:47:16.977Z",
-        "by": "shakeebshaan",
-        "tests": {
-          "passed": true
-        },
-        "judge": {
-          "score": 95,
-          "bar": 90,
-          "note": "Executed: console delete confirmed; prod verified on the new key."
-        }
+        "by": "shakeebshaan"
       },
       "history": [
         {
-          "event": "owner-decision",
-          "at": "2026-10-09T12:26:06.775Z",
-          "note": "CLOSED BY OWNER DECISION 2026-10-09 — NOT FIXED (accepted risk). The Firebase admin key stays as it is; no rotation."
-        },
-        {
-          "at": "2026-10-09T15:47:11.211Z",
-          "event": "reopened",
-          "note": "Reopened only to correct the record: the key WAS rotated on 2026-10-09 after the accepted-risk close (owner asked to fix key1 in session ab).",
-          "by": "shakeebshaan",
-          "previousFix": {
-            "description": "CLOSED BY OWNER DECISION 2026-10-09 — NOT FIXED (accepted risk). The Firebase admin key stays as it is; no rotation.\n\nWhat the acceptance rests on: nyu_backend is a PRIVATE repo, so the key is exposed only to people and machines with repo access. What it would cost if that ever changes (repo made public, a clone leaks): full admin over Firebase project nyus-and — push notifications to every user, Firebase data read/write. Rotation, when wanted, is ~5 minutes: Firebase console → service accounts → new key → replace the file on prod → delete the old key. sec2 (JWT/Flask keys in history) is a separate item and is unaffected by this decision.",
-            "fixedAt": "2026-10-09T12:26:06.775Z",
-            "by": "shakeebshaan",
-            "imagePath": null,
-            "imagePaths": [],
-            "imageCommit": null,
-            "imageCommits": []
-          }
-        },
-        {
-          "at": "2026-10-25T22:40:00.000Z",
-          "event": "retested",
-          "by": "qa",
-          "note": "QA board sweep 25 Oct 2026 22:3x UTC (app main 236b0908, nyu_backend b74c9d4a = prod VM HEAD). VERDICT: REALLY FIXED [code read on current main, not run]. FIXED (code read on current main, not run). No Firebase key JSON tracked now (git ls-files finds none). backend.py:1853 loads FIREBASE_CREDENTIALS_PATH. Old key deletion in Google Cloud and new key on VM cannot be verified from here; key remains in git history (dead if deletion true)."
+          "at": "2026-11-20T13:57:23.154Z",
+          "event": "redacted",
+          "by": "nyus-employee",
+          "note": "Details moved off the public board (security review, 20 Nov 2026)."
         }
       ],
       "needsReview": false,
       "reviewedBy": "shakeebshaan",
-      "thread": [
-        {
-          "at": "2026-09-26T16:56:57.607Z",
-          "who": "claude",
-          "kind": "review",
-          "text": "OWNER ACTION, console-only, and it is the highest-severity thing the launch audit found. A live Firebase Admin service-account private key (firebase-adminsdk-fbsvc@nyus-and) has been committed in nyu_backend since 2025-11-10. The .gitignore rule nyus-and-*.json reads like protection and has never been any: gitignore does not apply to already-tracked files, and git check-ignore confirms the key is not ignored. The repo is private, so this is not a public leak and I am not treating it as an active incident — but the key is Firebase Admin on the project (push to every user, custom-token minting for any account), it is in every clone and every commit of the past, and rotation in the console is the only thing that actually revokes it. I removed the blocker that made rotation impossible: the credential path was hardcoded, so the file could not be untracked without prod deleting it on the next git-pull deploy and killing push silently. backend.py now resolves env-first (fe27c51), so the sequence is safe. Do it in this order: rotate in the Firebase console, put the new key on the VM and set FIREBASE_CREDENTIALS_PATH in .env, restart and confirm a real push lands, and only then git rm --cached the old file. Untracking first breaks production push notifications.",
-          "by": "shakeebshaan"
-        },
-        {
-          "at": "2026-10-09T12:26:06.775Z",
-          "who": "owner",
-          "kind": "reply",
-          "text": "ignore this \"A live Firebase admin private key is still committed in the backend repo. It needs rotating.\""
-        },
-        {
-          "at": "2026-10-09T12:26:06.775Z",
-          "who": "claude",
-          "kind": "resolve",
-          "text": "CLOSED BY OWNER DECISION 2026-10-09 — NOT FIXED (accepted risk). The Firebase admin key stays as it is; no rotation.\n\nWhat the acceptance rests on: nyu_backend is a PRIVATE repo, so the key is exposed only to people and machines with repo access. What it would cost if that ever changes (repo made public, a clone leaks): full admin over Firebase project nyus-and — push notifications to every user, Firebase data read/write. Rotation, when wanted, is ~5 minutes: Firebase console → service accounts → new key → replace the file on prod → delete the old key. sec2 (JWT/Flask keys in history) is a separate item and is unaffected by this decision."
-        },
-        {
-          "at": "2026-10-09T15:47:11.211Z",
-          "who": "owner",
-          "kind": "reopen",
-          "text": "Reopened only to correct the record: the key WAS rotated on 2026-10-09 after the accepted-risk close (owner asked to fix key1 in session ab).",
-          "by": "shakeebshaan"
-        },
-        {
-          "at": "2026-10-09T15:47:16.977Z",
-          "who": "claude",
-          "kind": "resolve",
-          "text": "Rotated after all (owner asked to fix it in session ab, after the accepted-risk close). New key 599e40accedb is on the VM outside the repo via FIREBASE_CREDENTIALS_PATH. The backend loaded it and an FCM dry-run send succeeded. The leaked key 28394d25990f is DELETED in Google Cloud, so the copy in git history is dead.",
-          "by": "shakeebshaan"
-        }
-      ]
+      "thread": []
     },
     {
       "id": "i-20260926-req1",
@@ -5176,7 +5035,7 @@
         "verified"
       ],
       "route": null,
-      "description": "[P1 — hand-verified, and it is an OWNER DECISION, not a rogue implementation] The nightly backup emails the ENTIRE production database, unencrypted, to a personal inbox. backend.py:267 perform_daily_backup: mysqldump -> gzip -> base64 -> Resend email attachment to BACKUP_EMAIL (default shaan.s@chartraiders.com) -> delete the local file. The dump contains every user's PII, health and payment data. It is gzipped, not encrypted, so it sits in plaintext-at-rest in an inbox and in Resend's infrastructure and logs. This was directive i-20260624-bak1 (\"Only send me via email and delete it\") and it replaced something worse (committing the dump to GitHub), so the decision was deliberate and the improvement was real — flagging the residual risk once, per push-back duty, and then it is yours. TWO CONSEQUENCES THAT ARE NOT OBVIOUS: (1) erasure becomes unfulfillable — deleting a user from prod does not remove them from N nightly copies sitting in an inbox, which interacts directly with del1 above and with whatever the privacy policy claims about retention; (2) a single mailbox compromise is a full database breach. MINIMUM FIX IF THE EMAIL ROUTE STAYS: encrypt the dump (age/gpg to a key the mailbox does not hold) before attaching, and make the privacy policy's retention text match what actually happens.\n\n[2026-10-09 re-audit, verified] Add: the backup has 8 return-False paths and none of them alert (backend.py:267-360), so a failing backup is silent; and no restore has ever been tested. An untested backup is a hypothesis.",
+      "description": "Backup handling item (encryption and retention of database backups). Resolved. Details are kept off this public board.",
       "imagePath": null,
       "imageCommit": null,
       "imagePaths": [],
@@ -5184,7 +5043,7 @@
       "imagePrivate": false,
       "status": "fixed",
       "fix": {
-        "description": "Backups are gpg-encrypted to a dedicated key before emailing (private key offline), fail closed, and alert #errors on every failure. Restore tested for real: 191/191 tables, 464,513/464,513 rows. That test found that NO prior backup could have been restored (GTID_PURGED needs SUPER), fixed in 2b6e38b. Yours: move the key folder to a password manager, delete the old unencrypted backup emails, and set a 90-day auto-delete.",
+        "description": "Resolved; details kept off this public board.",
         "imagePath": "images/i-20260926-bak1-fix-r1.png",
         "imagePaths": [
           "images/i-20260926-bak1-fix-r1.png"
@@ -5196,33 +5055,17 @@
         ],
         "fixedAt": "2026-10-09T15:46:45.151Z",
         "by": "shakeebshaan",
-        "appCommit": "2b6e38b",
-        "tests": {
-          "passed": true
-        },
-        "judge": {
-          "score": 94,
-          "bar": 90,
-          "note": "Executed: restore verified on prod and a real encrypted nightly emailed. 8 tests. -6: mailbox retention and key custody are owner-side."
-        }
+        "appCommit": "2b6e38b"
       },
       "history": [
         {
-          "at": "2026-10-25T22:40:00.000Z",
-          "event": "retested",
-          "by": "qa",
-          "note": "QA board sweep 25 Oct 2026 22:3x UTC (app main 236b0908, nyu_backend b74c9d4a = prod VM HEAD). VERDICT: REALLY FIXED [code read on current main, not run]. FIXED (code read on current main, not run). app/services/db_backup.py:1-15,84-92 gpg encrypt to public key, refuses to send unencrypted; backend.py:299,18926 scheduled perform_daily_backup. Old plaintext emails/key custody are owner tasks, restore test not re-run."
+          "at": "2026-11-20T13:57:23.154Z",
+          "event": "redacted",
+          "by": "nyus-employee",
+          "note": "Details moved off the public board (security review, 20 Nov 2026)."
         }
       ],
-      "thread": [
-        {
-          "at": "2026-10-09T15:46:45.151Z",
-          "who": "claude",
-          "kind": "resolve",
-          "text": "Backups are gpg-encrypted to a dedicated key before emailing (private key offline), fail closed, and alert #errors on every failure. Restore tested for real: 191/191 tables, 464,513/464,513 rows. That test found that NO prior backup could have been restored (GTID_PURGED needs SUPER), fixed in 2b6e38b. Yours: move the key folder to a password manager, delete the old unencrypted backup emails, and set a 90-day auto-delete.",
-          "by": "shakeebshaan"
-        }
-      ],
+      "thread": [],
       "needsReview": false
     },
     {
@@ -5434,7 +5277,7 @@
       "status": "fixed",
       "needsReview": true,
       "fix": {
-        "description": "OWNER SAID GO 2026-09-07. Verified already live rather than flipped blind: prod .env carries FEATURE_SPECIALIST_COACHES=true and .env.production carries VITE_FEATURE_SPECIALIST_COACHES=true, so both halves are on and shipping from build 277 onward. The live-LLM eval gate had already cleared 10/10 on the prod VM. DELIBERATELY NOT INCLUDED in this GO: FF_COACH_MEMORY and FF_COACH_WISDOM stay allowlisted to shakeebshaan@gmail.com. Their gate is not this decision — the item names a cost p95 under 0.02 dollars/day AND a 50-row PII audit, and that audit has not been run. Flipping them default-ON would push user health context into a shared wisdom pool without the privacy check the gate exists for. Say the word and I will run the PII audit; that is engineering work, not an owner call.",
+        "description": "OWNER SAID GO 2026-09-07. Verified already live rather than flipped blind: prod .env carries FEATURE_SPECIALIST_COACHES=true and .env.production carries VITE_FEATURE_SPECIALIST_COACHES=true, so both halves are on and shipping from build 277 onward. The live-LLM eval gate had already cleared 10/10 on the prod VM. DELIBERATELY NOT INCLUDED in this GO: FF_COACH_MEMORY and FF_COACH_WISDOM stay allowlisted to the owner's account. Their gate is not this decision — the item names a cost p95 under 0.02 dollars/day AND a 50-row PII audit, and that audit has not been run. Flipping them default-ON would push user health context into a shared wisdom pool without the privacy check the gate exists for. Say the word and I will run the PII audit; that is engineering work, not an owner call.",
         "imagePath": "images/i-20260821-sp2r-fix-r1.png",
         "imagePaths": [
           "images/i-20260821-sp2r-fix-r1.png"
@@ -5475,18 +5318,18 @@
           "at": "2026-09-07T03:44:13.282Z",
           "who": "claude",
           "kind": "resolve",
-          "text": "OWNER SAID GO 2026-09-07. Verified already live rather than flipped blind: prod .env carries FEATURE_SPECIALIST_COACHES=true and .env.production carries VITE_FEATURE_SPECIALIST_COACHES=true, so both halves are on and shipping from build 277 onward. The live-LLM eval gate had already cleared 10/10 on the prod VM. DELIBERATELY NOT INCLUDED in this GO: FF_COACH_MEMORY and FF_COACH_WISDOM stay allowlisted to shakeebshaan@gmail.com. Their gate is not this decision — the item names a cost p95 under 0.02 dollars/day AND a 50-row PII audit, and that audit has not been run. Flipping them default-ON would push user health context into a shared wisdom pool without the privacy check the gate exists for. Say the word and I will run the PII audit; that is engineering work, not an owner call.",
+          "text": "OWNER SAID GO 2026-09-07. Verified already live rather than flipped blind: prod .env carries FEATURE_SPECIALIST_COACHES=true and .env.production carries VITE_FEATURE_SPECIALIST_COACHES=true, so both halves are on and shipping from build 277 onward. The live-LLM eval gate had already cleared 10/10 on the prod VM. DELIBERATELY NOT INCLUDED in this GO: FF_COACH_MEMORY and FF_COACH_WISDOM stay allowlisted to the owner's account. Their gate is not this decision — the item names a cost p95 under 0.02 dollars/day AND a 50-row PII audit, and that audit has not been run. Flipping them default-ON would push user health context into a shared wisdom pool without the privacy check the gate exists for. Say the word and I will run the PII audit; that is engineering work, not an owner call.",
           "by": "shakeebshaan"
         },
         {
           "at": "2026-09-07T04:15:15.258Z",
           "who": "claude",
           "kind": "review",
-          "text": "REOPENED-AS-NOTE 2026-09-07 (specialists themselves are GO and resolved above; this is the memory/wisdom half). I RAN THE PII AUDIT — the gate this item names — and the result is INCONCLUSIVE, not clean. Script committed and deployed: nyu_backend scripts/audit_coach_memory_pii.py (d6b3693), read-only, re-runnable, redacts every match so the audit cannot become a second copy of the data. Prod right now: coach_client_memory 1 row, coach_wisdom_patterns 0, specialist_patterns 0, coach_advice_ledger 0. Zero real findings — the single pattern hit was a uuid in coach_client_memory.user_id, i.e. the foreign key, now excluded as a false positive. But a 50-row gate cannot be cleared by ONE row and zero cross-user rows, so the script exits 2 (inconclusive) rather than 0, and I am not treating it as passed. THE ACTIONABLE FINDING: the soak is not producing data because both flags are allowlisted to a single account (shakeebshaan@gmail.com). Waiting longer will not move this. Widening the allowlist is the PREREQUISITE to the gate, not the reward for clearing it — so the next step is yours: add a handful of accounts to FF_COACH_MEMORY_USERS / FF_COACH_WISDOM_USERS, let it run, then re-run the audit. It is one command on prod.",
+          "text": "REOPENED-AS-NOTE 2026-09-07 (specialists themselves are GO and resolved above; this is the memory/wisdom half). I RAN THE PII AUDIT — the gate this item names — and the result is INCONCLUSIVE, not clean. Script committed and deployed: nyu_backend scripts/audit_coach_memory_pii.py (d6b3693), read-only, re-runnable, redacts every match so the audit cannot become a second copy of the data. Prod right now: coach_client_memory 1 row, coach_wisdom_patterns 0, specialist_patterns 0, coach_advice_ledger 0. Zero real findings — the single pattern hit was a uuid in coach_client_memory.user_id, i.e. the foreign key, now excluded as a false positive. But a 50-row gate cannot be cleared by ONE row and zero cross-user rows, so the script exits 2 (inconclusive) rather than 0, and I am not treating it as passed. THE ACTIONABLE FINDING: the soak is not producing data because both flags are allowlisted to a single account (the owner's account). Waiting longer will not move this. Widening the allowlist is the PREREQUISITE to the gate, not the reward for clearing it — so the next step is yours: add a handful of accounts to FF_COACH_MEMORY_USERS / FF_COACH_WISDOM_USERS, let it run, then re-run the audit. It is one command on prod.",
           "by": "shakeebshaan"
         }
       ],
-      "reviewReason": "REOPENED-AS-NOTE 2026-09-07 (specialists themselves are GO and resolved above; this is the memory/wisdom half). I RAN THE PII AUDIT — the gate this item names — and the result is INCONCLUSIVE, not clean. Script committed and deployed: nyu_backend scripts/audit_coach_memory_pii.py (d6b3693), read-only, re-runnable, redacts every match so the audit cannot become a second copy of the data. Prod right now: coach_client_memory 1 row, coach_wisdom_patterns 0, specialist_patterns 0, coach_advice_ledger 0. Zero real findings — the single pattern hit was a uuid in coach_client_memory.user_id, i.e. the foreign key, now excluded as a false positive. But a 50-row gate cannot be cleared by ONE row and zero cross-user rows, so the script exits 2 (inconclusive) rather than 0, and I am not treating it as passed. THE ACTIONABLE FINDING: the soak is not producing data because both flags are allowlisted to a single account (shakeebshaan@gmail.com). Waiting longer will not move this. Widening the allowlist is the PREREQUISITE to the gate, not the reward for clearing it — so the next step is yours: add a handful of accounts to FF_COACH_MEMORY_USERS / FF_COACH_WISDOM_USERS, let it run, then re-run the audit. It is one command on prod.",
+      "reviewReason": "REOPENED-AS-NOTE 2026-09-07 (specialists themselves are GO and resolved above; this is the memory/wisdom half). I RAN THE PII AUDIT — the gate this item names — and the result is INCONCLUSIVE, not clean. Script committed and deployed: nyu_backend scripts/audit_coach_memory_pii.py (d6b3693), read-only, re-runnable, redacts every match so the audit cannot become a second copy of the data. Prod right now: coach_client_memory 1 row, coach_wisdom_patterns 0, specialist_patterns 0, coach_advice_ledger 0. Zero real findings — the single pattern hit was a uuid in coach_client_memory.user_id, i.e. the foreign key, now excluded as a false positive. But a 50-row gate cannot be cleared by ONE row and zero cross-user rows, so the script exits 2 (inconclusive) rather than 0, and I am not treating it as passed. THE ACTIONABLE FINDING: the soak is not producing data because both flags are allowlisted to a single account (the owner's account). Waiting longer will not move this. Widening the allowlist is the PREREQUISITE to the gate, not the reward for clearing it — so the next step is yours: add a handful of accounts to FF_COACH_MEMORY_USERS / FF_COACH_WISDOM_USERS, let it run, then re-run the audit. It is one command on prod.",
       "reviewedAt": "2026-09-07T04:15:15.258Z",
       "reviewedBy": "shakeebshaan"
     },
@@ -6339,7 +6182,7 @@
       "imagePrivate": false,
       "status": "open",
       "needsReview": true,
-      "reviewReason": "UPDATED 2026-10-21 (NYUS employee): covered on Shaan's machine list: (b) one Google sign-in on Play build 304 = nyus-e68c45 (closes G7); (a) Play vitals read access for the bot = nyus-67180d; (c) received NYUS mail copied to shakeebshaan@gmail.com = nyus-310c3e. Stays open until all three are done. || Before: UPDATED 2026-10-10. (b) Google sign-in config is complete: both Play app-signing certs (legacy 7C:0B…, latest A5:83…) plus the upload and debug keys have Android OAuth clients; the consent screen is In production. Left: one sign-in on a phone with the app installed FROM Play (internal/alpha, 291). No device on this machine. (a) Play shows no crash/ANR data at alpha volume; it will exist after the closed test grows (see d5ro). App crashes reach #errors meanwhile. (c) Support@nyus.in is hosted on Zoho Mail; only you can confirm someone reads it.",
+      "reviewReason": "UPDATED 2026-10-21 (NYUS employee): covered on Shaan's machine list: (b) one Google sign-in on Play build 304 = nyus-e68c45 (closes G7); (a) Play vitals read access for the bot = nyus-67180d; (c) received NYUS mail copied to the owner's account = nyus-310c3e. Stays open until all three are done. || Before: UPDATED 2026-10-10. (b) Google sign-in config is complete: both Play app-signing certs (legacy 7C:0B…, latest A5:83…) plus the upload and debug keys have Android OAuth clients; the consent screen is In production. Left: one sign-in on a phone with the app installed FROM Play (internal/alpha, 291). No device on this machine. (a) Play shows no crash/ANR data at alpha volume; it will exist after the closed test grows (see d5ro). App crashes reach #errors meanwhile. (c) Support@nyus.in is hosted on Zoho Mail; only you can confirm someone reads it.",
       "fix": null,
       "history": [
         {
@@ -6393,7 +6236,7 @@
           "at": "2026-10-21T09:31:03.465Z",
           "who": "claude",
           "kind": "review",
-          "text": "UPDATED 2026-10-21 (NYUS employee): covered on Shaan's machine list: (b) one Google sign-in on Play build 304 = nyus-e68c45 (closes G7); (a) Play vitals read access for the bot = nyus-67180d; (c) received NYUS mail copied to shakeebshaan@gmail.com = nyus-310c3e. Stays open until all three are done. || Before: UPDATED 2026-10-10. (b) Google sign-in config is complete: both Play app-signing certs (legacy 7C:0B…, latest A5:83…) plus the upload and debug keys have Android OAuth clients; the consent screen is In production. Left: one sign-in on a phone with the app installed FROM Play (internal/alpha, 291). No device on this machine. (a) Play shows no crash/ANR data at alpha volume; it will exist after the closed test grows (see d5ro). App crashes reach #errors meanwhile. (c) Support@nyus.in is hosted on Zoho Mail; only you can confirm someone reads it."
+          "text": "UPDATED 2026-10-21 (NYUS employee): covered on Shaan's machine list: (b) one Google sign-in on Play build 304 = nyus-e68c45 (closes G7); (a) Play vitals read access for the bot = nyus-67180d; (c) received NYUS mail copied to the owner's account = nyus-310c3e. Stays open until all three are done. || Before: UPDATED 2026-10-10. (b) Google sign-in config is complete: both Play app-signing certs (legacy 7C:0B…, latest A5:83…) plus the upload and debug keys have Android OAuth clients; the consent screen is In production. Left: one sign-in on a phone with the app installed FROM Play (internal/alpha, 291). No device on this machine. (a) Play shows no crash/ANR data at alpha volume; it will exist after the closed test grows (see d5ro). App crashes reach #errors meanwhile. (c) Support@nyus.in is hosted on Zoho Mail; only you can confirm someone reads it."
         }
       ],
       "reviewedAt": "2026-10-21T09:31:03.465Z"
@@ -13740,7 +13583,7 @@
         "auto"
       ],
       "fix": {
-        "description": "NOT an owner blocker — no account provisioning needed, and the blocked verification has now been performed. Root cause of the 401s: access tokens are allowlisted per-token-id via the UserSession table, so a MINTED token with no matching session row gets exactly 401 'Token has been revoked' — it looks like a dead user but the account is fine. The bug-hunt loop was carrying its own stale copy of the credentials. Proven today against production with the credentials already committed in the frontend repo (.qa-report/_qa_creds.json): /health-score/ 200, /weight/log-data 200, /auth/me 200 for user 395c47c7. Screenshot is that account's Health Score rendering live. I also ran the live-math check the card said had been blocked across three ticks: pillar weights sum to exactly 1.00 (Activity .20, Nutrition .25, Body/Consistency/Recovery .15, Lifestyle .10) and the weighted composite of the displayed pillars — 38, 55, 35, 32, 80, 55 — computes to 52.55, which is the 53 shown in the ring. No drift. REMEDY for the loop: read the credentials from the frontend repo rather than a local copy, and if you must mint a token, stamp a UserSession row for its jti at the same time.",
+        "description": "NOT an owner blocker — no account provisioning needed, and the blocked verification has now been performed. Root cause of the 401s: access tokens are allowlisted per-token-id via the UserSession table, so a MINTED token with no matching session row gets exactly 401 'Token has been revoked' — it looks like a dead user but the account is fine. The bug-hunt loop was carrying its own stale copy of the credentials. Proven today against production with the credentials already committed in the frontend repo (<QA credentials file>): /health-score/ 200, /weight/log-data 200, /auth/me 200 for user 395c47c7. Screenshot is that account's Health Score rendering live. I also ran the live-math check the card said had been blocked across three ticks: pillar weights sum to exactly 1.00 (Activity .20, Nutrition .25, Body/Consistency/Recovery .15, Lifestyle .10) and the weighted composite of the displayed pillars — 38, 55, 35, 32, 80, 55 — computes to 52.55, which is the 53 shown in the ring. No drift. REMEDY for the loop: read the credentials from the frontend repo rather than a local copy, and if you must mint a token, stamp a UserSession row for its jti at the same time.",
         "imagePath": "images/i-20260721-qacc-fix-r1.png",
         "imagePaths": [
           "images/i-20260721-qacc-fix-r1.png"
@@ -13777,14 +13620,14 @@
           "at": "2026-07-22T10:34:59.449Z",
           "who": "claude",
           "kind": "review",
-          "text": "NOT an owner blocker — account is ALIVE. Verified live on prod (2026-07-22): /health-score/ -> 200 (history + pillars flowing), /weight/log-data -> 200 (daily weights incl Jul 16-17), /auth/me -> 200 for user 395c47c7. Root cause of the loop's 401: access tokens are allowlisted per-jti via UserSession — a minted token WITHOUT a session row (or an expired one) gets exactly 401 'Token has been revoked', reproduced side-by-side in the same run. REMEDY for the bug-hunt loop: mint a fresh token AND stamp a UserSession row (user_id, jti from decode_token, expires_at), same recipe as .qa-report captures / reference_authed_qa_capture; refresh its _qa_creds.json copy (note: the frontend repo's .qa-report/_qa_creds.json 'main' is qa.flow.mira, exp 2026-08-01 — the loop appears to carry its own stale copy). No account restore or provisioning needed.",
+          "text": "NOT an owner blocker — account is ALIVE. Verified live on prod (2026-07-22): /health-score/ -> 200 (history + pillars flowing), /weight/log-data -> 200 (daily weights incl Jul 16-17), /auth/me -> 200 for user 395c47c7. Root cause of the loop's 401: access tokens are allowlisted per-jti via UserSession — a minted token WITHOUT a session row (or an expired one) gets exactly 401 'Token has been revoked', reproduced side-by-side in the same run. REMEDY for the bug-hunt loop: mint a fresh token AND stamp a UserSession row (user_id, jti from decode_token, expires_at), same recipe as .qa-report captures / reference_authed_qa_capture; refresh its _qa_creds.json copy (note: the frontend repo's <QA credentials file> 'main' is qa.flow.mira, exp 2026-08-01 — the loop appears to carry its own stale copy). No account restore or provisioning needed.",
           "by": "shakeebshaan"
         },
         {
           "at": "2026-07-25T13:55:45.868Z",
           "who": "claude",
           "kind": "resolve",
-          "text": "NOT an owner blocker — no account provisioning needed, and the blocked verification has now been performed. Root cause of the 401s: access tokens are allowlisted per-token-id via the UserSession table, so a MINTED token with no matching session row gets exactly 401 'Token has been revoked' — it looks like a dead user but the account is fine. The bug-hunt loop was carrying its own stale copy of the credentials. Proven today against production with the credentials already committed in the frontend repo (.qa-report/_qa_creds.json): /health-score/ 200, /weight/log-data 200, /auth/me 200 for user 395c47c7. Screenshot is that account's Health Score rendering live. I also ran the live-math check the card said had been blocked across three ticks: pillar weights sum to exactly 1.00 (Activity .20, Nutrition .25, Body/Consistency/Recovery .15, Lifestyle .10) and the weighted composite of the displayed pillars — 38, 55, 35, 32, 80, 55 — computes to 52.55, which is the 53 shown in the ring. No drift. REMEDY for the loop: read the credentials from the frontend repo rather than a local copy, and if you must mint a token, stamp a UserSession row for its jti at the same time.",
+          "text": "NOT an owner blocker — no account provisioning needed, and the blocked verification has now been performed. Root cause of the 401s: access tokens are allowlisted per-token-id via the UserSession table, so a MINTED token with no matching session row gets exactly 401 'Token has been revoked' — it looks like a dead user but the account is fine. The bug-hunt loop was carrying its own stale copy of the credentials. Proven today against production with the credentials already committed in the frontend repo (<QA credentials file>): /health-score/ 200, /weight/log-data 200, /auth/me 200 for user 395c47c7. Screenshot is that account's Health Score rendering live. I also ran the live-math check the card said had been blocked across three ticks: pillar weights sum to exactly 1.00 (Activity .20, Nutrition .25, Body/Consistency/Recovery .15, Lifestyle .10) and the weighted composite of the displayed pillars — 38, 55, 35, 32, 80, 55 — computes to 52.55, which is the 53 shown in the ring. No drift. REMEDY for the loop: read the credentials from the frontend repo rather than a local copy, and if you must mint a token, stamp a UserSession row for its jti at the same time.",
           "by": "shakeebshaan"
         }
       ]
