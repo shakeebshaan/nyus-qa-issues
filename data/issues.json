@@ -266,6 +266,12 @@
           "kind": "resolve",
           "text": "Fixed by nyu_backend 26423e3e (live 27 Oct 2026 12:01:36 UTC): a deferred reminder is now queued and a 15-minute job (deliver_deferred_reminders) delivers it at the user's optimal hour, claiming each row once so it can never be pushed twice. Live evidence, read-only prod checks 28 Oct-2 Nov (counts only): 24 deferred rows since the deploy, all 24 processed at their due hour (20 no phone token, 2 daily push budget, 2 weekly cap), 0 left waiting, 0 stuck claims, 0 push failures, 0 expired. Before the fix 95 in 30 days were never picked up. Not yet seen live: an actual push from this path, because few accounts hold a phone token and most are auto-paused; that branch passes the integration tests (full backend suite 9,464 passed before the land) and uses the same push helper create_notification uses every day. Resolved on the Governor's rule A (29 Oct). A weekly read-only tripwire (Mondays 13:00 UTC) raises a task on the first real deferred push (then checks suppressed=0, sent_at = push time, exactly one push, and notes it here) and on any failed, expired, stuck or unprocessed row; the card is reopened if the fix is at fault.",
           "by": "shakeebshaan"
+        },
+        {
+          "at": "2026-11-30T13:05:24.365Z",
+          "who": "claude",
+          "kind": "note",
+          "text": "Tripwire 30 Nov 2026 13:00 UTC (weekly check, Governor condition 2): the first live deferred reminder push since the fix. Counts since 27 Oct 2026 12:01:36 UTC (backend c26c44be, read-only prod check): 170 deferred rows - 1 sent, 161 skipped (no phone token), 4 daily push budget, 3 weekly cap, 1 breakfast already asked; 0 failed, 0 expired, 0 sending, 0 stuck waiting. The sent row: its notification log is not suppressed, the log send time equals the push time (0 s apart, 26 Nov 2026 15:34 UTC), and there is exactly 1 unsuppressed log. Condition 2 met: the send branch works live. The card stays resolved; the weekly tripwire keeps watching for failures."
         }
       ],
       "needsReview": false
