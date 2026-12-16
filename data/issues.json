@@ -383,10 +383,42 @@
         "95d6a53d563210cb3142a258200f04b93317b68b"
       ],
       "imagePrivate": false,
-      "status": "open",
-      "fix": null,
+      "status": "fixed",
+      "fix": {
+        "description": "Verified by the UI auditor run 20261215T065047Z on app main 86fad975 (40 state-combinations, 360/412 x en/hi): this card's original finding is gone (the only FAIL left in that run is the separate Snap-card band, i-20261215-uiheal-r-dark-home-snap-M1, fixed by dev 1269 and landed). Tests: full app suite passed on the landed main tree (l1268 land, tree 14c705b0 = main 09a68844 + 36264b63 + 0a3f48f9; main tip 9d7a1c5c differs from it only in docs/LAUNCH_TODO.md): Test Files 1061 passed | 1 skipped (1062); Tests 12014 passed | 22 skipped (12036), exit 0 (C:/tmp/app332-land/l1268.run.log, 2026-12-15T13:06:26Z).",
+        "imagePath": "images/i-20261210-uiheal-settings-M4-fix-r1.png",
+        "imagePaths": [
+          "images/i-20261210-uiheal-settings-M4-fix-r1.png"
+        ],
+        "imagePrivate": true,
+        "imageCommit": "063a9b368dd237b5a17ee7538da2389367dc70f1",
+        "imageCommits": [
+          "063a9b368dd237b5a17ee7538da2389367dc70f1"
+        ],
+        "fixedAt": "2026-12-16T08:02:19.567Z",
+        "by": "shakeebshaan",
+        "appCommit": "9d7a1c5ce37b642087d60a704418402b465de4fc",
+        "tests": {
+          "passed": true
+        },
+        "judge": {
+          "score": 97,
+          "bar": 90,
+          "note": "Self-score = lowest state score of this screen in ui-heal run 20261215T065047Z (min over 360/412 x en/hi)."
+        }
+      },
       "history": [],
-      "description": "[P3 / looks unprofessional] Found by the UI auditor (ops/ui-heal) on app b7028246, 360x800 + 412x915 en + hi, QA store account. NUMBERS: the floating coach button covers 13% of the \"Voice cues\" row switch at 360 (10% of \"Bring your history\" at 412) and 9-13% of the Subscription / Notification / Connected Devices / Social rows on Profile, at rest (top of page), profile x4, settings x4. WHAT: at rest the coach button sits on top of a row control so a tap there opens the coach instead. (The same check shows 0-1% on activity x2 and r-dark-home x2: see the ACCEPT? note, not filed.) FIX: end spacer / right padding so list rows keep a free right lane the width of the button, or shift the row controls. RED TEST: audit --states settings,profile shows no M4 at 360 + 412, en + hi."
+      "description": "[P3 / looks unprofessional] Found by the UI auditor (ops/ui-heal) on app b7028246, 360x800 + 412x915 en + hi, QA store account. NUMBERS: the floating coach button covers 13% of the \"Voice cues\" row switch at 360 (10% of \"Bring your history\" at 412) and 9-13% of the Subscription / Notification / Connected Devices / Social rows on Profile, at rest (top of page), profile x4, settings x4. WHAT: at rest the coach button sits on top of a row control so a tap there opens the coach instead. (The same check shows 0-1% on activity x2 and r-dark-home x2: see the ACCEPT? note, not filed.) FIX: end spacer / right padding so list rows keep a free right lane the width of the button, or shift the row controls. RED TEST: audit --states settings,profile shows no M4 at 360 + 412, en + hi.",
+      "thread": [
+        {
+          "at": "2026-12-16T08:02:19.567Z",
+          "who": "claude",
+          "kind": "resolve",
+          "text": "Verified by the UI auditor run 20261215T065047Z on app main 86fad975 (40 state-combinations, 360/412 x en/hi): this card's original finding is gone (the only FAIL left in that run is the separate Snap-card band, i-20261215-uiheal-r-dark-home-snap-M1, fixed by dev 1269 and landed). Tests: full app suite passed on the landed main tree (l1268 land, tree 14c705b0 = main 09a68844 + 36264b63 + 0a3f48f9; main tip 9d7a1c5c differs from it only in docs/LAUNCH_TODO.md): Test Files 1061 passed | 1 skipped (1062); Tests 12014 passed | 22 skipped (12036), exit 0 (C:/tmp/app332-land/l1268.run.log, 2026-12-15T13:06:26Z).",
+          "by": "shakeebshaan"
+        }
+      ],
+      "needsReview": false
     },
     {
       "id": "i-20261210-uiheal-meal-drawer-M5",
