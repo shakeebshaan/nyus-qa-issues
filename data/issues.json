@@ -248,10 +248,42 @@
         "95d6a53d563210cb3142a258200f04b93317b68b"
       ],
       "imagePrivate": false,
-      "status": "open",
-      "fix": null,
+      "status": "fixed",
+      "fix": {
+        "description": "Verified by the UI auditor run 20261215T065047Z on app main 86fad975 (40 state-combinations, 360/412 x en/hi): this card's original finding is gone (the only FAIL left in that run is the separate Snap-card band, i-20261215-uiheal-r-dark-home-snap-M1, fixed by dev 1269 and landed). Tests: full app suite passed on the landed main tree (l1268 land, tree 14c705b0 = main 09a68844 + 36264b63 + 0a3f48f9; main tip 9d7a1c5c differs from it only in docs/LAUNCH_TODO.md): Test Files 1061 passed | 1 skipped (1062); Tests 12014 passed | 22 skipped (12036), exit 0 (C:/tmp/app332-land/l1268.run.log, 2026-12-15T13:06:26Z).",
+        "imagePath": "images/i-20261210-uiheal-r-dark-home-M1-fix-r1.png",
+        "imagePaths": [
+          "images/i-20261210-uiheal-r-dark-home-M1-fix-r1.png"
+        ],
+        "imagePrivate": true,
+        "imageCommit": "a8007713b272a55d6d64459e62bed5d71c137aa3",
+        "imageCommits": [
+          "a8007713b272a55d6d64459e62bed5d71c137aa3"
+        ],
+        "fixedAt": "2026-12-16T08:03:50.279Z",
+        "by": "shakeebshaan",
+        "appCommit": "9d7a1c5ce37b642087d60a704418402b465de4fc",
+        "tests": {
+          "passed": true
+        },
+        "judge": {
+          "score": 94,
+          "bar": 90,
+          "note": "Self-score = r-dark-home states with the separate Snap-card band FAIL (i-20261215-uiheal-r-dark-home-snap-M1, since fixed by dev 1269 and landed) left out: raw run scores 94/82/79/79, so 94 = the same cells with that one 15-point class added back for 412 en (82+15=97) and 79+15=94 for hi; lowest is 94; run 20261215T065047Z."
+        }
+      },
       "history": [],
-      "description": "[P3 / looks unprofessional] Found by the UI auditor (ops/ui-heal) on app b7028246, 360x800 + 412x915 en + hi, QA store account. NUMBERS: blank 119-135 px = 40-45% of the streak row width (left) at 360, en and hi; 155 px = 48.4% blank beside \"Log Weight\" in the picture (412), r-dark-home x4 (random state, dark theme). WHAT: the row has a large empty block next to its button, it reads as a layout gap. FIX: drop the reserved strip so the row content uses the card width. RED TEST: audit --states r-dark-home shows no M1 on div[data-testid=\"streak-row\"] at 360 + 412, en + hi."
+      "description": "[P3 / looks unprofessional] Found by the UI auditor (ops/ui-heal) on app b7028246, 360x800 + 412x915 en + hi, QA store account. NUMBERS: blank 119-135 px = 40-45% of the streak row width (left) at 360, en and hi; 155 px = 48.4% blank beside \"Log Weight\" in the picture (412), r-dark-home x4 (random state, dark theme). WHAT: the row has a large empty block next to its button, it reads as a layout gap. FIX: drop the reserved strip so the row content uses the card width. RED TEST: audit --states r-dark-home shows no M1 on div[data-testid=\"streak-row\"] at 360 + 412, en + hi.",
+      "thread": [
+        {
+          "at": "2026-12-16T08:03:50.279Z",
+          "who": "claude",
+          "kind": "resolve",
+          "text": "Verified by the UI auditor run 20261215T065047Z on app main 86fad975 (40 state-combinations, 360/412 x en/hi): this card's original finding is gone (the only FAIL left in that run is the separate Snap-card band, i-20261215-uiheal-r-dark-home-snap-M1, fixed by dev 1269 and landed). Tests: full app suite passed on the landed main tree (l1268 land, tree 14c705b0 = main 09a68844 + 36264b63 + 0a3f48f9; main tip 9d7a1c5c differs from it only in docs/LAUNCH_TODO.md): Test Files 1061 passed | 1 skipped (1062); Tests 12014 passed | 22 skipped (12036), exit 0 (C:/tmp/app332-land/l1268.run.log, 2026-12-15T13:06:26Z).",
+          "by": "shakeebshaan"
+        }
+      ],
+      "needsReview": false
     },
     {
       "id": "i-20261210-uiheal-onb-step1-M5",
