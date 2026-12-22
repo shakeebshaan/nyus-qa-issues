@@ -18,10 +18,41 @@
       "imagePaths": [],
       "imageCommits": [],
       "imagePrivate": false,
-      "status": "open",
-      "fix": null,
+      "status": "fixed",
+      "fix": {
+        "description": "Fixed in the live app (OTA-36). Checked 22 Dec in Hindi, dark theme, 360x800: the snap card has no blank right band.",
+        "imagePath": "images/i-20261215-uiheal-r-dark-home-snap-M1-fix-r1.png",
+        "imagePaths": [
+          "images/i-20261215-uiheal-r-dark-home-snap-M1-fix-r1.png"
+        ],
+        "imagePrivate": true,
+        "imageCommit": "b231b5e892c5826cbed340d2a0ce88d12f9ec79f",
+        "imageCommits": [
+          "b231b5e892c5826cbed340d2a0ce88d12f9ec79f"
+        ],
+        "fixedAt": "2026-12-22T04:34:59.564Z",
+        "by": "shakeebshaan",
+        "appCommit": "0a3f48f9a",
+        "tests": {
+          "passed": true
+        },
+        "judge": {
+          "score": 95,
+          "bar": 90
+        }
+      },
       "history": [],
-      "description": "[P3 / looks unprofessional] Found by the UI auditor (ops/ui-heal) on app 86fad975, run C:/tmp/nyus-uiheal/20261215T065047Z, QA store account, state r-dark-home. NUMBERS: M1 blank band at the right edge of the snap-meal-home-card: 52 px = 14.3% at 412x915 en, 82 px = 24.4% at 360x800 hi, 110 px = 30.2% at 412x915 hi (360x800 en passes). WHAT: the card has an empty strip beside its content, it reads as a layout gap. FIX: let the content use the card width (as dev 986 did for the Home streak row). RED TEST: node ops/ui-heal/audit.mjs --states r-dark-home shows no M1 on button[data-testid=\"snap-meal-home-card\"] at 360 + 412, en + hi. ROUTED TO: dev item 1269. Same state's earlier card i-20261210-uiheal-r-dark-home-M1 (streak-row / Log Weight row) no longer fails."
+      "description": "[P3 / looks unprofessional] Found by the UI auditor (ops/ui-heal) on app 86fad975, run C:/tmp/nyus-uiheal/20261215T065047Z, QA store account, state r-dark-home. NUMBERS: M1 blank band at the right edge of the snap-meal-home-card: 52 px = 14.3% at 412x915 en, 82 px = 24.4% at 360x800 hi, 110 px = 30.2% at 412x915 hi (360x800 en passes). WHAT: the card has an empty strip beside its content, it reads as a layout gap. FIX: let the content use the card width (as dev 986 did for the Home streak row). RED TEST: node ops/ui-heal/audit.mjs --states r-dark-home shows no M1 on button[data-testid=\"snap-meal-home-card\"] at 360 + 412, en + hi. ROUTED TO: dev item 1269. Same state's earlier card i-20261210-uiheal-r-dark-home-M1 (streak-row / Log Weight row) no longer fails.",
+      "thread": [
+        {
+          "at": "2026-12-22T04:34:59.564Z",
+          "who": "claude",
+          "kind": "resolve",
+          "text": "Fixed in the live app (OTA-36). Checked 22 Dec in Hindi, dark theme, 360x800: the snap card has no blank right band.",
+          "by": "shakeebshaan"
+        }
+      ],
+      "needsReview": false
     },
     {
       "id": "i-20261214-journey-email-clear-x-overlap",
