@@ -38,10 +38,41 @@
       "imagePaths": [],
       "imageCommits": [],
       "imagePrivate": false,
-      "status": "open",
-      "fix": null,
+      "status": "fixed",
+      "fix": {
+        "description": "Fixed in the live app (OTA-36). Checked 22 Dec at 360x800: the typed address stops before the clear X.",
+        "imagePath": "images/i-20261214-journey-email-clear-x-overlap-fix-r1.png",
+        "imagePaths": [
+          "images/i-20261214-journey-email-clear-x-overlap-fix-r1.png"
+        ],
+        "imagePrivate": true,
+        "imageCommit": "8a43a53dd1f8cac1e3f14416a5819238bc0a29f0",
+        "imageCommits": [
+          "8a43a53dd1f8cac1e3f14416a5819238bc0a29f0"
+        ],
+        "fixedAt": "2026-12-22T03:35:25.072Z",
+        "by": "shakeebshaan",
+        "appCommit": "25c3381f9",
+        "tests": {
+          "passed": true
+        },
+        "judge": {
+          "score": 95,
+          "bar": 90
+        }
+      },
       "history": [],
-      "description": "[P3 / new-user journey] qa walk 14 Dec 2026 on app 69139979 (prod build, live API), 360x800, fresh account, step 3 (email). NUMBERS: at 360 wide the clear (X) button sits over the last characters of a 27-character address. WHAT: the end of the address, the part users check, is covered. FIX: pad the input end by the X width. REPRO: type a long address at 360x800."
+      "description": "[P3 / new-user journey] qa walk 14 Dec 2026 on app 69139979 (prod build, live API), 360x800, fresh account, step 3 (email). NUMBERS: at 360 wide the clear (X) button sits over the last characters of a 27-character address. WHAT: the end of the address, the part users check, is covered. FIX: pad the input end by the X width. REPRO: type a long address at 360x800.",
+      "thread": [
+        {
+          "at": "2026-12-22T03:35:25.072Z",
+          "who": "claude",
+          "kind": "resolve",
+          "text": "Fixed in the live app (OTA-36). Checked 22 Dec at 360x800: the typed address stops before the clear X.",
+          "by": "shakeebshaan"
+        }
+      ],
+      "needsReview": false
     },
     {
       "id": "i-20261214-journey-signout-forgets-language",
