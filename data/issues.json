@@ -323,10 +323,41 @@
         "e5d83d7d"
       ],
       "imagePrivate": false,
-      "status": "open",
-      "fix": null,
+      "status": "fixed",
+      "fix": {
+        "description": "Fixed in the live app (OTA-36). Checked 22 Dec at 360x800: the weeks line shows whole above Continue.",
+        "imagePath": "images/i-20261214-journey-onb-goal-weeks-clipped-fix-r1.png",
+        "imagePaths": [
+          "images/i-20261214-journey-onb-goal-weeks-clipped-fix-r1.png"
+        ],
+        "imagePrivate": true,
+        "imageCommit": "2b947ba7ee5b12de22abff564257bf31706721a3",
+        "imageCommits": [
+          "2b947ba7ee5b12de22abff564257bf31706721a3"
+        ],
+        "fixedAt": "2026-12-22T04:33:50.611Z",
+        "by": "shakeebshaan",
+        "appCommit": "4da335b59",
+        "tests": {
+          "passed": true
+        },
+        "judge": {
+          "score": 95,
+          "bar": 90
+        }
+      },
       "history": [],
-      "description": "[P3 / new-user journey] qa walk 14 Dec 2026 on app 69139979 (prod build, live API), 360x800, fresh account, step 8 (onboarding Goal). NUMBERS: at 360x800 the line sits under the sticky Continue bar edge: its bottom half is cut off, nothing scrolls it clear until the user scrolls. WHAT: the plan-length result the user just chose is half hidden. FIX: add bottom padding equal to the Continue bar height to the tab content. REPRO: Goal tab at 360x800, pick Maintenance, read the line."
+      "description": "[P3 / new-user journey] qa walk 14 Dec 2026 on app 69139979 (prod build, live API), 360x800, fresh account, step 8 (onboarding Goal). NUMBERS: at 360x800 the line sits under the sticky Continue bar edge: its bottom half is cut off, nothing scrolls it clear until the user scrolls. WHAT: the plan-length result the user just chose is half hidden. FIX: add bottom padding equal to the Continue bar height to the tab content. REPRO: Goal tab at 360x800, pick Maintenance, read the line.",
+      "thread": [
+        {
+          "at": "2026-12-22T04:33:50.611Z",
+          "who": "claude",
+          "kind": "resolve",
+          "text": "Fixed in the live app (OTA-36). Checked 22 Dec at 360x800: the weeks line shows whole above Continue.",
+          "by": "shakeebshaan"
+        }
+      ],
+      "needsReview": false
     },
     {
       "id": "i-20261214-journey-onb-step-counter",
