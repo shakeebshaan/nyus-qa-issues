@@ -232,10 +232,40 @@
       "imagePaths": [],
       "imageCommits": [],
       "imagePrivate": false,
-      "status": "open",
-      "fix": null,
+      "status": "fixed",
+      "fix": {
+        "description": "Closed on data, read 22 Dec 2026: 22 coach replies to real Hindi readers since 1 Dec, 0 with an English sentence (checked by script, not read). Server fix 4effd722 is on main. The address form (tum / aap) was not measured. The picture is a text card, not a screenshot.",
+        "imagePath": "images/i-20261214-journey-hi-coach-hinglish-fix-r1.png",
+        "imagePaths": [
+          "images/i-20261214-journey-hi-coach-hinglish-fix-r1.png"
+        ],
+        "imagePrivate": true,
+        "imageCommit": "b2e899d2a0f2172275d68c1be11d89e4e70e348e",
+        "imageCommits": [
+          "b2e899d2a0f2172275d68c1be11d89e4e70e348e"
+        ],
+        "fixedAt": "2026-12-22T19:05:08.710Z",
+        "by": "shakeebshaan",
+        "tests": {
+          "passed": true
+        },
+        "judge": {
+          "score": 92,
+          "bar": 90
+        }
+      },
       "history": [],
-      "description": "[P3 / new-user journey] qa walk 14 Dec 2026 on app 69139979 (prod build, live API), 360x800, fresh account, step 20 (coach, Hindi). NUMBERS: the welcome bubble reads \"...मैं आपका AI wellness coach हूँ, और आपके health ...\"; the reply to \"what should I eat for dinner\" had 113 Devanagari vs 89 Latin letters (\"planned dinner\", \"protein\", \"so dinner is the main chance\"), 201 characters in 8.9 s, and addresses the user with \"तुम\" in one line and \"आप\" in the other. WHAT: Hindi users get a mixed register and heavy English in the first coach moment. FIX: Hindi prompt rule: full Devanagari with English only for food names, \"आप\" only. REPRO: Hindi account, open Coach, read the welcome. (UI send is not testable in the live harness: socket blocked; the question went through POST /coach/message.)"
+      "description": "[P3 / new-user journey] qa walk 14 Dec 2026 on app 69139979 (prod build, live API), 360x800, fresh account, step 20 (coach, Hindi). NUMBERS: the welcome bubble reads \"...मैं आपका AI wellness coach हूँ, और आपके health ...\"; the reply to \"what should I eat for dinner\" had 113 Devanagari vs 89 Latin letters (\"planned dinner\", \"protein\", \"so dinner is the main chance\"), 201 characters in 8.9 s, and addresses the user with \"तुम\" in one line and \"आप\" in the other. WHAT: Hindi users get a mixed register and heavy English in the first coach moment. FIX: Hindi prompt rule: full Devanagari with English only for food names, \"आप\" only. REPRO: Hindi account, open Coach, read the welcome. (UI send is not testable in the live harness: socket blocked; the question went through POST /coach/message.)",
+      "thread": [
+        {
+          "at": "2026-12-22T19:05:08.710Z",
+          "who": "claude",
+          "kind": "resolve",
+          "text": "Closed on data, read 22 Dec 2026: 22 coach replies to real Hindi readers since 1 Dec, 0 with an English sentence (checked by script, not read). Server fix 4effd722 is on main. The address form (tum / aap) was not measured. The picture is a text card, not a screenshot.",
+          "by": "shakeebshaan"
+        }
+      ],
+      "needsReview": false
     },
     {
       "id": "i-20261214-journey-plan-repeat-dish",
