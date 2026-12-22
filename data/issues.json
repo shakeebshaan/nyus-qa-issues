@@ -17361,8 +17361,29 @@
         "c41793e867c37762322bad3500c3d25e3a0981cb"
       ],
       "imagePrivate": false,
-      "status": "open",
-      "fix": null,
+      "status": "fixed",
+      "fix": {
+        "description": "Fixed in the live app (OTA-36). Checked 22 Dec at 360x800: onboarding intro and first question screen are Hindi. Pregnancy safety lines stay English by the owner's decision.",
+        "imagePath": "images/i-20261023-d1-hi-onboarding-english-fix-r1.png",
+        "imagePaths": [
+          "images/i-20261023-d1-hi-onboarding-english-fix-r1.png"
+        ],
+        "imagePrivate": true,
+        "imageCommit": "94d7131989fa6182228aeb06e2af6d8d4d40ff67",
+        "imageCommits": [
+          "94d7131989fa6182228aeb06e2af6d8d4d40ff67"
+        ],
+        "fixedAt": "2026-12-22T07:02:58.327Z",
+        "by": "shakeebshaan",
+        "appCommit": "1f3a4150",
+        "tests": {
+          "passed": true
+        },
+        "judge": {
+          "score": 92,
+          "bar": 90
+        }
+      },
       "history": [
         {
           "at": "2026-10-23T23:27:30.778Z",
@@ -17392,9 +17413,7 @@
       "description": "[P3 / Hindi, first two days] Hindi tester, three untranslated spots found while walking onboarding and Home in hi: (1) Body step, pregnancy block: the safety sentence \"We don't recommend weight-loss deficits during pregnancy or nursing - this keeps your plan safe.\" and the disabled-Continue hint \"Answer the pregnancy question to continue\" are English (health-safety copy, hio-s2). (2) Workout builder (I'll build it myself path): the green button reads \"Coach River can build दिन 1\" (English sentence with a Hindi word, hio-s11). (3) Home sleep card: slider ends \"4h\" and \"10h\" while the value says \"7 घंटे\" (hi-dashboard). Also the welcome carousel dots keep the English aria-label \"Go to slide 1 of 3\" (already covered by i-20261022-hi-aria-leftovers). Fix idea: add the three keys to the hi locale; use घंटे on the slider ends. Method [executed 23 Oct 2026]: web build of nyus-well-tracker origin/main 33ebbfbe (app code = Play build 310) at 390 px against a LOCAL nyu_backend origin/main b519fa63 (in-memory sqlite, mock LLM, OTP code captured by the harness; a closed-tester flag forced on, day 2 = every date in the local DB shifted back one day). Fresh fake account qa.day1.tester@example.test, nothing touched on prod. Not a phone: native reminders, push and Health Connect were inspected in code only.",
       "reportPath": "reports/i-20261023-d1-hi-onboarding-english-sleep.html",
       "reportLabel": "24 Oct status + live sleep card",
-      "needsReview": true,
-      "reviewReason": "OWNER-HELD EXCEPTION (spot 1 only): the Body-step pregnancy safety copy stays English for launch by owner decision. Shaan's 24 Oct yes to translating it required a native Hindi read first (list item nyus-f84785); he dropped that read on 2 Nov. Translations wait on nyus-well-tracker origin/fix/hindi-safety-copy 5d488644 (HOLD, not on main); test/i18n-launch-copy.test.ts pins the English. Spots 2 and 3 are FIXED on main 0588fd8d (see the history note). Governor 10 Nov 02:15 UTC: no new ask to Shaan.",
-      "reviewedAt": "2026-11-10T02:17:44.666Z",
+      "needsReview": false,
       "thread": [
         {
           "at": "2026-10-24T02:50:18.031Z",
@@ -17408,6 +17427,13 @@
           "who": "claude",
           "kind": "review",
           "text": "OWNER-HELD EXCEPTION (spot 1 only): the Body-step pregnancy safety copy stays English for launch by owner decision. Shaan's 24 Oct yes to translating it required a native Hindi read first (list item nyus-f84785); he dropped that read on 2 Nov. Translations wait on nyus-well-tracker origin/fix/hindi-safety-copy 5d488644 (HOLD, not on main); test/i18n-launch-copy.test.ts pins the English. Spots 2 and 3 are FIXED on main 0588fd8d (see the history note). Governor 10 Nov 02:15 UTC: no new ask to Shaan."
+        },
+        {
+          "at": "2026-12-22T07:02:58.327Z",
+          "who": "claude",
+          "kind": "resolve",
+          "text": "Fixed in the live app (OTA-36). Checked 22 Dec at 360x800: onboarding intro and first question screen are Hindi. Pregnancy safety lines stay English by the owner's decision.",
+          "by": "shakeebshaan"
         }
       ],
       "status_note": "spots 2-3 FIXED on main 0588fd8d (qa 10 Nov, 6 files/348 tests); spot 1 OWNER-HELD exception (English pregnancy safety copy, native read nyus-f84785 dropped 2 Nov; hindi-safety-copy 5d488644 on HOLD)"
