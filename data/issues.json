@@ -253,10 +253,40 @@
       "imagePaths": [],
       "imageCommits": [],
       "imagePrivate": false,
-      "status": "open",
-      "fix": null,
+      "status": "fixed",
+      "fix": {
+        "description": "Closed on data, read 22 Dec 2026: 0 repeated dishes in 107 days of first plans. Server fix fc787759 is on main. The picture is a text card, not a screenshot.",
+        "imagePath": "images/i-20261214-journey-plan-repeat-dish-fix-r1.png",
+        "imagePaths": [
+          "images/i-20261214-journey-plan-repeat-dish-fix-r1.png"
+        ],
+        "imagePrivate": true,
+        "imageCommit": "3883aac66e6f4027ba0ad77f69bc5a727a4edf14",
+        "imageCommits": [
+          "3883aac66e6f4027ba0ad77f69bc5a727a4edf14"
+        ],
+        "fixedAt": "2026-12-22T19:04:31.284Z",
+        "by": "shakeebshaan",
+        "tests": {
+          "passed": true
+        },
+        "judge": {
+          "score": 92,
+          "bar": 90
+        }
+      },
       "history": [],
-      "description": "[P3 / new-user journey] qa walk 14 Dec 2026 on app 69139979 (prod build, live API), 360x800, fresh account, step 14-15 (plan built). NUMBERS: English account day 1 gets \"Rajma Rice Thali\" for both lunch (825 kcal) and dinner (889 kcal); the same dish is also the \"Next up\" on Today. Slow call: POST /ai/suggest-meals-batch 10.4 s (en) / 10.1 s (hi) while the first-meal sheet waits. WHAT: a first plan that repeats a dish in one day reads as low quality. FIX: pass the already chosen dishes of the day to the batch call and reject duplicates. REPRO: new vegetarian maintenance account, build the plan, read Diet day 1."
+      "description": "[P3 / new-user journey] qa walk 14 Dec 2026 on app 69139979 (prod build, live API), 360x800, fresh account, step 14-15 (plan built). NUMBERS: English account day 1 gets \"Rajma Rice Thali\" for both lunch (825 kcal) and dinner (889 kcal); the same dish is also the \"Next up\" on Today. Slow call: POST /ai/suggest-meals-batch 10.4 s (en) / 10.1 s (hi) while the first-meal sheet waits. WHAT: a first plan that repeats a dish in one day reads as low quality. FIX: pass the already chosen dishes of the day to the batch call and reject duplicates. REPRO: new vegetarian maintenance account, build the plan, read Diet day 1.",
+      "thread": [
+        {
+          "at": "2026-12-22T19:04:31.284Z",
+          "who": "claude",
+          "kind": "resolve",
+          "text": "Closed on data, read 22 Dec 2026: 0 repeated dishes in 107 days of first plans. Server fix fc787759 is on main. The picture is a text card, not a screenshot.",
+          "by": "shakeebshaan"
+        }
+      ],
+      "needsReview": false
     },
     {
       "id": "i-20261214-journey-hi-english-meal-names",
