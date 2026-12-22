@@ -94,10 +94,41 @@
         "e5d83d7d"
       ],
       "imagePrivate": false,
-      "status": "open",
-      "fix": null,
+      "status": "fixed",
+      "fix": {
+        "description": "Fixed in the live app (OTA-36). Checked 22 Dec: a Hindi phone stays Hindi after sign-out, no language picker.",
+        "imagePath": "images/i-20261214-journey-signout-forgets-language-fix-r1.png",
+        "imagePaths": [
+          "images/i-20261214-journey-signout-forgets-language-fix-r1.png"
+        ],
+        "imagePrivate": true,
+        "imageCommit": "533b0b1831b8f0215f8a67100b2c30583259ea53",
+        "imageCommits": [
+          "533b0b1831b8f0215f8a67100b2c30583259ea53"
+        ],
+        "fixedAt": "2026-12-22T03:35:49.285Z",
+        "by": "shakeebshaan",
+        "appCommit": "25c3381f9",
+        "tests": {
+          "passed": true
+        },
+        "judge": {
+          "score": 95,
+          "bar": 90
+        }
+      },
       "history": [],
-      "description": "[P3 / new-user journey] qa walk 14 Dec 2026 on app 69139979 (prod build, live API), 360x800, fresh account, step 22-23 (sign out / back in). NUMBERS: after sign-out the language picker (\"Choose your language\" in English) is shown again in both the en and hi walks; the language the user chose at the start is not remembered, a Hindi user gets an English chooser first on every return. WHAT: returning users are asked again. FIX: persist the chosen locale across sign-out and skip the picker when it is set. REPRO: choose Hindi, sign in, sign out."
+      "description": "[P3 / new-user journey] qa walk 14 Dec 2026 on app 69139979 (prod build, live API), 360x800, fresh account, step 22-23 (sign out / back in). NUMBERS: after sign-out the language picker (\"Choose your language\" in English) is shown again in both the en and hi walks; the language the user chose at the start is not remembered, a Hindi user gets an English chooser first on every return. WHAT: returning users are asked again. FIX: persist the chosen locale across sign-out and skip the picker when it is set. REPRO: choose Hindi, sign in, sign out.",
+      "thread": [
+        {
+          "at": "2026-12-22T03:35:49.285Z",
+          "who": "claude",
+          "kind": "resolve",
+          "text": "Fixed in the live app (OTA-36). Checked 22 Dec: a Hindi phone stays Hindi after sign-out, no language picker.",
+          "by": "shakeebshaan"
+        }
+      ],
+      "needsReview": false
     },
     {
       "id": "i-20261214-journey-paywall-blank-top",
