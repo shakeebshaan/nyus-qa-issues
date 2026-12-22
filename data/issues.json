@@ -1494,11 +1494,40 @@
         "087fbe0c79487e010dc7b0444fb6f95c560d4f7c"
       ],
       "imagePrivate": false,
-      "status": "open",
-      "fix": null,
+      "status": "fixed",
+      "fix": {
+        "description": "Fixed in the live app (OTA-36). Checked 22 Dec in Hindi at 360x800 with test data: the four default group names show in Hindi.",
+        "imagePath": "images/i-20261025-hi-group-chat-names-english-fix-r1.png",
+        "imagePaths": [
+          "images/i-20261025-hi-group-chat-names-english-fix-r1.png"
+        ],
+        "imagePrivate": true,
+        "imageCommit": "001106b91fce51478864abbafdf8fc79db64b99b",
+        "imageCommits": [
+          "001106b91fce51478864abbafdf8fc79db64b99b"
+        ],
+        "fixedAt": "2026-12-22T09:51:54.217Z",
+        "by": "shakeebshaan",
+        "appCommit": "f27b384c",
+        "tests": {
+          "passed": true
+        },
+        "judge": {
+          "score": 95,
+          "bar": 90
+        }
+      },
       "history": [],
       "description": "[P4 / Hindi] Found 25 Oct 2026 while proving i-20260811-8c7a, web build of app main 236b0908, hi, 390 px, QA account. The Groups list heading, sub-line and empty rows are Hindi, but the four group names are English: 'Streak Leaders', 'Weekly Weight Loss', 'All Time Weight Loss', 'PR Champions' (GroupChatView renders group.name as returned by the API; the names are rows in the groups table, not app strings). The same names are also interpolated into 'अभी तक कोई संदेश नहीं' headers when a group is opened. EXPECTED: a Hindi/Hinglish user sees translated names. FIX IDEA: key the display name off the leaderboard type the group maps to (t('social.groups.name.<type>')), falling back to group.name for user-created groups.",
-      "thread": [],
+      "thread": [
+        {
+          "at": "2026-12-22T09:51:54.217Z",
+          "who": "claude",
+          "kind": "resolve",
+          "text": "Fixed in the live app (OTA-36). Checked 22 Dec in Hindi at 360x800 with test data: the four default group names show in Hindi.",
+          "by": "shakeebshaan"
+        }
+      ],
       "needsReview": false
     },
     {
