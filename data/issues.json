@@ -316,10 +316,41 @@
         "e5d83d7d"
       ],
       "imagePrivate": false,
-      "status": "open",
-      "fix": null,
+      "status": "fixed",
+      "fix": {
+        "description": "Fixed in the live app (OTA-36). Checked 22 Dec: the counter moves 1/6 to 5/6 across the question screens.",
+        "imagePath": "images/i-20261214-journey-onb-step-counter-fix-r1.png",
+        "imagePaths": [
+          "images/i-20261214-journey-onb-step-counter-fix-r1.png"
+        ],
+        "imagePrivate": true,
+        "imageCommit": "0ec76b1623f1f01c7f481e988020c2cb20c8fbaa",
+        "imageCommits": [
+          "0ec76b1623f1f01c7f481e988020c2cb20c8fbaa"
+        ],
+        "fixedAt": "2026-12-22T03:37:57.448Z",
+        "by": "shakeebshaan",
+        "appCommit": "4da335b59",
+        "tests": {
+          "passed": true
+        },
+        "judge": {
+          "score": 95,
+          "bar": 90
+        }
+      },
       "history": [],
-      "description": "[P3 / new-user journey] qa walk 14 Dec 2026 on app 69139979 (prod build, live API), 360x800, fresh account, step 6-9 of 23 (onboarding). NUMBERS: the counter reads \"1/3\" and the bar stays at 1 of 3 on all 4 tabs (Basics, Body, Goal, Why), en and hi. WHAT: the tab row says step 3 of 4 while the counter says 1/3, so a new user cannot tell how long onboarding is. FIX: drive the counter and bar from the same tab index (n/4) or hide the counter. REPRO: sign up, walk Basics -> Why, read the top-right number."
+      "description": "[P3 / new-user journey] qa walk 14 Dec 2026 on app 69139979 (prod build, live API), 360x800, fresh account, step 6-9 of 23 (onboarding). NUMBERS: the counter reads \"1/3\" and the bar stays at 1 of 3 on all 4 tabs (Basics, Body, Goal, Why), en and hi. WHAT: the tab row says step 3 of 4 while the counter says 1/3, so a new user cannot tell how long onboarding is. FIX: drive the counter and bar from the same tab index (n/4) or hide the counter. REPRO: sign up, walk Basics -> Why, read the top-right number.",
+      "thread": [
+        {
+          "at": "2026-12-22T03:37:57.448Z",
+          "who": "claude",
+          "kind": "resolve",
+          "text": "Fixed in the live app (OTA-36). Checked 22 Dec: the counter moves 1/6 to 5/6 across the question screens.",
+          "by": "shakeebshaan"
+        }
+      ],
+      "needsReview": false
     },
     {
       "id": "i-20261210-uiheal-r-dark-home-M1",
