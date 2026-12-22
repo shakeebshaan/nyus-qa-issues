@@ -3173,8 +3173,28 @@
       "imagePaths": [],
       "imageCommits": [],
       "imagePrivate": false,
-      "status": "open",
-      "fix": null,
+      "status": "fixed",
+      "fix": {
+        "description": "Fixed. Live meal build calls took 4.5 to 11.6 s on 21 Dec (23.9 s before); a used-up AI allowance now says so.",
+        "imagePath": "images/i-20261023-meal-build-llm-latency-fix-r1.png",
+        "imagePaths": [
+          "images/i-20261023-meal-build-llm-latency-fix-r1.png"
+        ],
+        "imagePrivate": true,
+        "imageCommit": "d5426945bf05b73fceccee910a8f0a8aec156aee",
+        "imageCommits": [
+          "d5426945bf05b73fceccee910a8f0a8aec156aee"
+        ],
+        "fixedAt": "2026-12-22T03:39:41.968Z",
+        "by": "shakeebshaan",
+        "tests": {
+          "passed": true
+        },
+        "judge": {
+          "score": 95,
+          "bar": 90
+        }
+      },
       "history": [
         {
           "at": "2026-10-23T23:27:30.778Z",
@@ -3215,7 +3235,17 @@
       ],
       "description": "[P2 / performance + error state] After the grounding fix (i-20261023-d1-prod-meal-build-slow, ground= 7.3 s -> 0.1 s, closed) the coach meal build is still slow, and a capped build comes back empty without telling the user.\n\nEVIDENCE (prod nyus_app.log, 23 Oct, read-only):\n- 16:02:47 `OpenAI response: domain=suggest_meal_batch, tokens=516/1892, finish=stop, content_len=6610`\n- 16:02:48 `suggest-meals-batch timing ... ground=0.1s images=1.2s suggs=6`\n- 16:02:48 `SLOW_REQUEST POST /api/v1/ai/suggest-meals-batch 200 23863ms db=47ms queries=17`\n  -> 23.9 s total, about 22 s is the OpenAI call (1,892 output tokens for 6 meals, ~85 tokens/s); 516 input tokens, so the prompt is not the cost.\n- 16:03:45 `user_cost_cap reached ... reason=daily_cost_cap_reached -> fallback`, then `suggest-meals-batch: non-JSON LLM response ... (likely fallback), returning empty`\n  -> the 'empty' build was NOT a bad model reply: the account hit its daily AI cost cap, the fallback text failed JSON parsing and the route returned an empty list silently.\n\nWANTED: (1) first meals on screen fast: cut the time to the first meal (e.g. stream or split the batch so meal 1 renders first, fewer output tokens per meal, a faster model for this batch if quality holds), measured before/after from the prod log; (2) a cap-reached build returns a clear 'daily AI limit reached, try again tomorrow or add meals yourself' state instead of an empty list (distinguish cap/fallback from a real non-JSON reply; retry only a real non-JSON reply, once). OpenAI spend stays inside the NYUS spend guard and the per-user cap.",
       "reportPath": "reports/mealbuild-313.html",
-      "reportLabel": "Shipped in build 313: first meals 5.1/5.4 s on the prod API; in-app re-time pending (QA AI cap)"
+      "reportLabel": "Shipped in build 313: first meals 5.1/5.4 s on the prod API; in-app re-time pending (QA AI cap)",
+      "thread": [
+        {
+          "at": "2026-12-22T03:39:41.968Z",
+          "who": "claude",
+          "kind": "resolve",
+          "text": "Fixed. Live meal build calls took 4.5 to 11.6 s on 21 Dec (23.9 s before); a used-up AI allowance now says so.",
+          "by": "shakeebshaan"
+        }
+      ],
+      "needsReview": false
     },
     {
       "id": "i-20261021-b3-hi-fixes",
