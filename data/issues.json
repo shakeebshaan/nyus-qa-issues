@@ -7172,10 +7172,29 @@
       "imagePaths": [],
       "imageCommits": [],
       "imagePrivate": false,
-      "status": "open",
-      "needsReview": true,
-      "reviewReason": "UPDATED 2026-10-21 (NYUS employee): covered on Shaan's machine list: (b) one Google sign-in on Play build 304 = nyus-e68c45 (closes G7); (a) Play vitals read access for the bot = nyus-67180d; (c) received NYUS mail copied to the owner's account = nyus-310c3e. Stays open until all three are done. || Before: UPDATED 2026-10-10. (b) Google sign-in config is complete: both Play app-signing certs (legacy 7C:0B…, latest A5:83…) plus the upload and debug keys have Android OAuth clients; the consent screen is In production. Left: one sign-in on a phone with the app installed FROM Play (internal/alpha, 291). No device on this machine. (a) Play shows no crash/ANR data at alpha volume; it will exist after the closed test grows (see d5ro). App crashes reach #errors meanwhile. (c) Support@nyus.in is hosted on Zoho Mail; only you can confirm someone reads it.",
-      "fix": null,
+      "status": "fixed",
+      "needsReview": false,
+      "fix": {
+        "description": "Done: Google sign-in works from the Android app, vitals are read by a scheduled check, the support inbox is read.",
+        "imagePath": "images/i-20260819-d4vt-fix-r1.png",
+        "imagePaths": [
+          "images/i-20260819-d4vt-fix-r1.png"
+        ],
+        "imagePrivate": true,
+        "imageCommit": "9563ed0216b0eb9c9248b5ee3354114c46ec2be4",
+        "imageCommits": [
+          "9563ed0216b0eb9c9248b5ee3354114c46ec2be4"
+        ],
+        "fixedAt": "2026-12-22T03:40:52.533Z",
+        "by": "shakeebshaan",
+        "tests": {
+          "passed": true
+        },
+        "judge": {
+          "score": 95,
+          "bar": 90
+        }
+      },
       "history": [
         {
           "at": "2026-10-22T06:11:57.455Z",
@@ -7229,9 +7248,15 @@
           "who": "claude",
           "kind": "review",
           "text": "UPDATED 2026-10-21 (NYUS employee): covered on Shaan's machine list: (b) one Google sign-in on Play build 304 = nyus-e68c45 (closes G7); (a) Play vitals read access for the bot = nyus-67180d; (c) received NYUS mail copied to the owner's account = nyus-310c3e. Stays open until all three are done. || Before: UPDATED 2026-10-10. (b) Google sign-in config is complete: both Play app-signing certs (legacy 7C:0B…, latest A5:83…) plus the upload and debug keys have Android OAuth clients; the consent screen is In production. Left: one sign-in on a phone with the app installed FROM Play (internal/alpha, 291). No device on this machine. (a) Play shows no crash/ANR data at alpha volume; it will exist after the closed test grows (see d5ro). App crashes reach #errors meanwhile. (c) Support@nyus.in is hosted on Zoho Mail; only you can confirm someone reads it."
+        },
+        {
+          "at": "2026-12-22T03:40:52.533Z",
+          "who": "claude",
+          "kind": "resolve",
+          "text": "Done: Google sign-in works from the Android app, vitals are read by a scheduled check, the support inbox is read.",
+          "by": "shakeebshaan"
         }
-      ],
-      "reviewedAt": "2026-10-21T09:31:03.465Z"
+      ]
     },
     {
       "id": "i-20260819-d3ds",
