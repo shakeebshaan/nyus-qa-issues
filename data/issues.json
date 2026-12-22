@@ -149,10 +149,41 @@
         "e5d83d7d"
       ],
       "imagePrivate": false,
-      "status": "open",
-      "fix": null,
+      "status": "fixed",
+      "fix": {
+        "description": "Fixed in the live app (OTA-36). Checked 22 Dec with test data: no flat chart at the top, plan rows start near the top.",
+        "imagePath": "images/i-20261214-journey-paywall-blank-top-fix-r1.png",
+        "imagePaths": [
+          "images/i-20261214-journey-paywall-blank-top-fix-r1.png"
+        ],
+        "imagePrivate": true,
+        "imageCommit": "285d49eeee2f2d589afbdd8868b5d7b1f8f1108d",
+        "imageCommits": [
+          "285d49eeee2f2d589afbdd8868b5d7b1f8f1108d"
+        ],
+        "fixedAt": "2026-12-22T03:37:04.522Z",
+        "by": "shakeebshaan",
+        "appCommit": "25c3381f9",
+        "tests": {
+          "passed": true
+        },
+        "judge": {
+          "score": 95,
+          "bar": 90
+        }
+      },
       "history": [],
-      "description": "[P3 / new-user journey] qa walk 14 Dec 2026 on app 69139979 (prod build, live API), 360x800, fresh account, step 21 (paywall). NUMBERS: the first ~300 px of the screen are blank above a flat \"70.0 kg -> 70.0 kg\" line for a Maintenance goal, so the plan cards start 870 px down at 360x800; \"Core RECOMMENDED\" (Rs 1,299) is preselected while the Rs 49 founder \"Active\" (100 seats left) is not. WHAT: a maintenance user sees an empty chart as the pitch, and the cheapest option needs a scroll-free tap to find. FIX: hide the projection chart (or show a benefit line) when start = target; decide the default plan with Shaan (price/default is his call). REPRO: onboarding Goal = Maintenance, open Pick your plan."
+      "description": "[P3 / new-user journey] qa walk 14 Dec 2026 on app 69139979 (prod build, live API), 360x800, fresh account, step 21 (paywall). NUMBERS: the first ~300 px of the screen are blank above a flat \"70.0 kg -> 70.0 kg\" line for a Maintenance goal, so the plan cards start 870 px down at 360x800; \"Core RECOMMENDED\" (Rs 1,299) is preselected while the Rs 49 founder \"Active\" (100 seats left) is not. WHAT: a maintenance user sees an empty chart as the pitch, and the cheapest option needs a scroll-free tap to find. FIX: hide the projection chart (or show a benefit line) when start = target; decide the default plan with Shaan (price/default is his call). REPRO: onboarding Goal = Maintenance, open Pick your plan.",
+      "thread": [
+        {
+          "at": "2026-12-22T03:37:04.522Z",
+          "who": "claude",
+          "kind": "resolve",
+          "text": "Fixed in the live app (OTA-36). Checked 22 Dec with test data: no flat chart at the top, plan rows start near the top.",
+          "by": "shakeebshaan"
+        }
+      ],
+      "needsReview": false
     },
     {
       "id": "i-20261214-journey-hi-coach-hinglish",
