@@ -2,6 +2,54 @@
   "version": 1,
   "issues": [
     {
+      "id": "i-20261224-uiheal-coach-M8",
+      "createdAt": "2026-12-24T05:32:30.665Z",
+      "author": "qa",
+      "tags": [
+        "ui-heal",
+        "coach",
+        "M8",
+        "p3"
+      ],
+      "route": "app: Coach chat - meal card, \"Dinner\" label (src/components/blocks/MealPlanCard.tsx)",
+      "imagePath": null,
+      "imageCommit": null,
+      "imagePaths": [],
+      "imageCommits": [],
+      "imagePrivate": false,
+      "status": "open",
+      "fix": null,
+      "history": [],
+      "description": "[P3 / looks unprofessional] Found by the UI auditor (ops/ui-heal) on app c5210927, 360x800 and 412x915, en + hi, QA store account. NUMBERS: M8 contrast 4.17:1 of the \"Dinner\" badge on the meal card, 4.5:1 needed. No picture: the card is below the fold of the audit screenshot, the number is measured on the page. WHAT: the dinner colour in mealTypeColor is text-primary on bg-primary/10; the other meal types use a darker -text colour. FIX: dinner text \"text-primary-text\" (MealPlanCard.tsx, mealTypeColor). RED TEST: node ops/ui-heal/audit.mjs --states coach shows no M8 on that badge at 360 + 412, en + hi."
+    },
+    {
+      "id": "i-20261224-uiheal-coach-M5",
+      "createdAt": "2026-12-24T05:32:30.663Z",
+      "author": "qa",
+      "tags": [
+        "ui-heal",
+        "coach",
+        "M5",
+        "p3"
+      ],
+      "route": "app: Coach chat - button[data-testid=\"metric-receipt-chip\"] (src/components/ledger/EvidenceChip.tsx)",
+      "imagePath": "images/2026-12-24-ui-heal/coach-M5-360x800-en.png",
+      "imageCommit": "3a3cc17a4b9ab87235d55d25160001b91a900a92",
+      "imagePaths": [
+        "images/2026-12-24-ui-heal/coach-M5-360x800-en.png",
+        "images/2026-12-24-ui-heal/coach-M5-360x800-hi.png"
+      ],
+      "imageCommits": [
+        "3a3cc17a4b9ab87235d55d25160001b91a900a92",
+        "3a3cc17a4b9ab87235d55d25160001b91a900a92"
+      ],
+      "imagePrivate": false,
+      "status": "open",
+      "fix": null,
+      "history": [],
+      "description": "[P3 / looks unprofessional] Found by the UI auditor (ops/ui-heal) on app c5210927, 360x800 and 412x915, en + hi, QA store account. NUMBERS: M5 tap target of the number chips in a coach message is 42 px high, 44 needed (700 kcal 75x42, 22 g 49x42; hi 76x42, 50x42). WHAT: the chip is meant to have a 44 px hit area; its invisible ::after uses -inset-y-2, which counts from inside the 1 px border, so it gives 26 + 16 = 42. FIX: after:-inset-y-[9px] in EvidenceChip.tsx. RED TEST: node ops/ui-heal/audit.mjs --states coach shows no M5 on that selector at 360 + 412, en + hi."
+    },
+    {
       "id": "i-20261215-uiheal-r-dark-home-snap-M1",
       "createdAt": "2026-12-15T07:02:44.638Z",
       "author": "qa",
